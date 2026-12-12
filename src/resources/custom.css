@@ -29,20 +29,20 @@ html {
 }
 
 html[data-theme="light"] {
-  --page-background: #e4e2db;
-  --neutral-background-weak: #e4e2db;
-  --neutral-background-medium: #dad7ce;
-  --surface-background: rgba(228, 226, 219, 0.9);
-  --v2-ink-strong: #1a1e24;
-  --v2-ink-body: #303640;
-  --v2-ink-muted: #525a68;
-  --v2-border: rgba(20, 24, 31, 0.14);
-  --v2-surface: #eceae3;
-  --v2-surface-hover: #f2f0ea;
+  --page-background: #eceae4;
+  --neutral-background-weak: #eceae4;
+  --neutral-background-medium: #e3e0d8;
+  --surface-background: rgba(236, 234, 228, 0.9);
+  --v2-ink-strong: #1c2026;
+  --v2-ink-body: #323842;
+  --v2-ink-muted: #565f6d;
+  --v2-border: rgba(20, 24, 31, 0.12);
+  --v2-surface: #f4f2ed;
+  --v2-surface-hover: #f8f7f3;
 }
 
 html[data-theme="light"] body {
-  background-color: #e4e2db;
+  background-color: #eceae4;
 }
 
 html,
