@@ -504,7 +504,7 @@ const aboutV2: AboutV2 = {
       chip: "python · llama-cpp · tree-sitter",
       title: "Litmus — Evidence-Grounded Local AI Interview Engine",
       summary:
-        "Offline technical interviewer that inspects real Git history, AST symbols, and build logs before asking a single question. Pairs zero-VRAM deterministic code forensics with grammar-constrained local GGUF inference (Qwen2.5-Coder-7B) on a single T4 GPU — zero cloud APIs, exact file/line/commit citations, prompt-injection isolation, and bit-for-bit reproducible verdicts under 20s/turn.",
+        "Offline AI technical interviewer pairing zero-VRAM Git/AST code forensics with local GGUF inference (Qwen2.5-Coder-7B) for cited, reproducible verdicts under 20s/turn.",
       href: "https://github.com/ronakgupta03/litmus",
       cta: "Source",
       external: true,
