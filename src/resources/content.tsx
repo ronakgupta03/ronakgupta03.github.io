@@ -388,12 +388,12 @@ const aboutV2: AboutV2 = {
   ],
   selectedWork: [
     {
-      chip: "AI Tooling · In progress",
-      title: "litmus",
+      chip: "python · llama-cpp · tree-sitter",
+      title: "Litmus — Evidence-Grounded Local AI Interview Engine",
       summary:
-        "Evidence\u2011grounded local AI technical interviewer combining tree\u2011sitter code forensics, structured Pydantic evaluation schemas, and local LLM inference.",
+        "Offline technical interviewer that inspects real Git history, AST symbols, and build logs before asking a single question. Pairs zero-VRAM deterministic code forensics with grammar-constrained local GGUF inference (Qwen2.5-Coder-7B) on a single T4 GPU — zero cloud APIs, exact file/line/commit citations, prompt-injection isolation, and bit-for-bit reproducible verdicts under 20s/turn.",
       href: "https://github.com/ronakgupta03/litmus",
-      cta: "View on GitHub",
+      cta: "Source",
       external: true,
     },
     {
