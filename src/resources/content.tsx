@@ -353,7 +353,7 @@ const homeV2: {
       { text: "competitive programming", hi: true },
       { text: " on Codeforces and explore " },
       { text: "AI\u2060/\u2060ML & LLM tooling", hi: true },
-      { text: " — mostly because I like pairing mathematical foundations with practical engineering instead of taking either on faith." },
+      { text: ", pairing strong mathematical foundations with practical engineering." },
     ],
   ],
   tagline: "Peeling back the next layer of abstraction — one page, packet, or proof at a time.",
