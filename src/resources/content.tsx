@@ -332,7 +332,7 @@ const homeV2: {
   currently: string[];
   community: CommunityEntry[];
 } = {
-  greeting: "Hi there, I'm Ronak.",
+  greeting: "Ronak Gupta",
   bioParagraphs: [
     [
       { text: "I'm a 3rd\u2011year " },
