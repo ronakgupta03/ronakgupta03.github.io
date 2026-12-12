@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { RESUME_URL } from "@/resources/content";
 import styles from "./QuickNavButtons.module.scss";
 
 interface SearchItem {
@@ -204,7 +205,7 @@ export const QuickNavButtons: React.FC = () => {
       subtitle: "Open official curriculum vitae",
       category: "External",
       action: () => {
-        window.open("/Ronak_Resume.pdf", "_blank");
+        window.open(RESUME_URL, "_blank");
       },
     },
     {

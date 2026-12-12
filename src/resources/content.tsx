@@ -1,6 +1,13 @@
 import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
 import { Line, Row, Text, Column, Tag } from "@once-ui-system/core";
 
+// ============================================================================
+// SINGLE SOURCE OF TRUTH FOR RESUME
+// Replace `public/Ronak_Resume.pdf` OR update this constant once to update
+// your resume link everywhere across the portfolio (Home, About, Terminal, etc.)
+// ============================================================================
+export const RESUME_URL = "/Ronak_Resume.pdf";
+
 const person: Person = {
   firstName: "Ronak",
   lastName: "Gupta",
@@ -350,7 +357,7 @@ const homeV2: {
     ],
   ],
   tagline: "Peeling back the next layer of abstraction — one page, packet, or proof at a time.",
-  resumeUrl: "https://drive.google.com/file/d/1DRVAy4K30my7DVrOJF2Xeth5tTcFLXL1/view?usp=sharing",
+  resumeUrl: RESUME_URL,
   currentFocus: [
     "Systems & database internals",
     "Competitive programming & algorithms",
