@@ -339,7 +339,7 @@ const homeV2: {
       { text: "Computer Science Engineering", hi: true },
       { text: " student at " },
       { text: "VIPS\u2011TC, New Delhi", hi: true },
-      { text: ", and the only way I really know how to learn software is to build it from first principles and see what actually happens beneath the abstractions." },
+      { text: ". I enjoy building technical projects from first principles to understand how software actually behaves beneath the abstractions." },
     ],
     [
       { text: "Most of my time goes into " },
