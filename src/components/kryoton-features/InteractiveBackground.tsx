@@ -225,10 +225,11 @@ export const InteractiveBackground: React.FC<InteractiveBackgroundProps> = ({
       ctx.clearRect(0, 0, width, height);
       t += 0.015;
 
-      const cols = Math.ceil(width / cellSize);
-      const rows = Math.ceil(height / cellSize);
+      const activeCellSize = isDark ? 36 : cellSize;
+      const cols = Math.ceil(width / activeCellSize);
+      const rows = Math.ceil(height / activeCellSize);
 
-      ctx.font = `12px ${codeFont}`;
+      ctx.font = `${isDark ? 11 : 12}px ${codeFont}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
@@ -250,10 +251,11 @@ export const InteractiveBackground: React.FC<InteractiveBackgroundProps> = ({
       }
 
       for (let r = 0; r < rows; r++) {
-        const y = r * cellSize + cellSize / 2;
+        const y = r * activeCellSize + activeCellSize / 2;
+        const ny = height > 0 ? y / height : 0.5;
 
         for (let c = 0; c < cols; c++) {
-          const x = c * cellSize + cellSize / 2;
+          const x = c * activeCellSize + activeCellSize / 2;
 
           const wave =
             Math.sin(c * 0.12 + t * 1.2) * Math.cos(r * 0.12 + t * 0.9) +
@@ -281,12 +283,27 @@ export const InteractiveBackground: React.FC<InteractiveBackgroundProps> = ({
             }
           }
 
+          let edgeLight = 1;
+          if (isDark) {
+            const nx = width > 0 ? x / width : 0.5;
+            edgeLight = Math.max(Math.abs(nx - 0.5) * 2, Math.max(0, 1 - ny * 2.2));
+            // Keep dark center/interior areas sparse and quiet when not hovered or pulsed
+            if (proximityBoost === 0 && pulseBoost === 0 && Math.abs(wave) < 1.15 - edgeLight * 0.65) {
+              continue;
+            }
+          }
+
           const combinedVal = Math.abs(wave + proximityBoost * 2.5 + pulseBoost * 3);
           const glyphIdx = Math.floor(combinedVal * 4) % glyphCount;
           const char = blueprintGlyphs[glyphIdx];
 
-          let alpha = 0.06 + Math.abs(wave) * 0.04 + proximityBoost * 0.35 + pulseBoost * 0.3;
-          alpha = Math.min(isDark ? 0.48 : 0.55, alpha);
+          let alpha: number;
+          if (isDark) {
+            const baseDark = (0.025 + Math.abs(wave) * 0.025) * (0.18 + edgeLight * 0.72);
+            alpha = Math.min(0.42, baseDark + proximityBoost * 0.3 + pulseBoost * 0.32);
+          } else {
+            alpha = Math.min(0.55, 0.06 + Math.abs(wave) * 0.04 + proximityBoost * 0.35 + pulseBoost * 0.3);
+          }
 
           if (proximityBoost > 0.2 || pulseBoost > 0.15) {
             ctx.fillStyle = isDark
@@ -294,7 +311,7 @@ export const InteractiveBackground: React.FC<InteractiveBackgroundProps> = ({
               : `rgba(37, 99, 235, ${alpha})`;
           } else {
             ctx.fillStyle = isDark
-              ? `rgba(148, 163, 184, ${alpha * 0.72})`
+              ? `rgba(148, 163, 184, ${alpha})`
               : `rgba(100, 116, 139, ${alpha})`;
           }
 
