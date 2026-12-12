@@ -1,4 +1,4 @@
-/* Portfolio v2 — Typography & Theme Tokens */
+/* Portfolio v2 — Typography & Theme Tokens (systemsofashish.com aesthetic) */
 
 :root {
   --font-heading: "Satoshi", "General Sans", var(--font-heading-fallback), -apple-system, BlinkMacSystemFont, sans-serif;
@@ -10,14 +10,13 @@
   --v2-ink-body: #bfc4cc;
   --v2-ink-muted: #8b93a1;
   --v2-border: rgba(255, 255, 255, 0.1);
-  --v2-surface: rgba(255, 255, 255, 0.025);
-  --v2-surface-hover: rgba(255, 255, 255, 0.045);
+  --v2-surface: #12151c;
+  --v2-surface-hover: #181c26;
 }
 
 /* Fallback below next/font class specificity so JetBrains_Mono (--font-code) always wins */
 html {
   --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  scroll-behavior: smooth;
 }
 
 [data-theme="dark"] {
@@ -25,17 +24,25 @@ html {
   --v2-ink-body: #bfc4cc;
   --v2-ink-muted: #8b93a1;
   --v2-border: rgba(255, 255, 255, 0.1);
-  --v2-surface: rgba(255, 255, 255, 0.025);
-  --v2-surface-hover: rgba(255, 255, 255, 0.045);
+  --v2-surface: #12151c;
+  --v2-surface-hover: #181c26;
 }
 
-[data-theme="light"] {
-  --v2-ink-strong: #242930;
-  --v2-ink-body: #3b414b;
-  --v2-ink-muted: #666e7d;
-  --v2-border: rgba(0, 0, 0, 0.11);
-  --v2-surface: rgba(0, 0, 0, 0.02);
-  --v2-surface-hover: rgba(0, 0, 0, 0.04);
+html[data-theme="light"] {
+  --page-background: #dcd9d0;
+  --neutral-background-weak: #dcd9d0;
+  --neutral-background-medium: #d2cec4;
+  --surface-background: rgba(220, 217, 208, 0.9);
+  --v2-ink-strong: #181c22;
+  --v2-ink-body: #2c323b;
+  --v2-ink-muted: #4e5663;
+  --v2-border: rgba(20, 24, 31, 0.15);
+  --v2-surface: #e4e1d8;
+  --v2-surface-hover: #ece9e1;
+}
+
+html[data-theme="light"] body {
+  background-color: #dcd9d0;
 }
 
 html,
@@ -47,48 +54,29 @@ body {
   font-kerning: normal;
 }
 
-/* Custom Aesthetics & Engineering Terminal Styling */
-
-::selection {
-  background: #3b82f6;
-  color: #ffffff;
+/* Persistent ambient blue edge shades (top, left, right) across the full scroll */
+[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(62% 38% at 50% 0%, rgba(59, 130, 246, 0.14), transparent 72%),
+    radial-gradient(36% 52% at 0% 34%, rgba(59, 130, 246, 0.11), transparent 70%),
+    radial-gradient(36% 52% at 100% 28%, rgba(59, 130, 246, 0.11), transparent 70%),
+    radial-gradient(34% 46% at 0% 82%, rgba(37, 99, 235, 0.085), transparent 70%),
+    radial-gradient(34% 46% at 100% 78%, rgba(37, 99, 235, 0.085), transparent 70%);
 }
 
-::-moz-selection {
-  background: #3b82f6;
-  color: #ffffff;
-}
-
-/* Custom sleek scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(10, 15, 26, 0.6);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.3);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(59, 130, 246, 0.6);
-}
-
-/* Tech tag styling polish */
-code {
-  font-family: var(--font-code, monospace);
-  font-size: 0.9em;
-}
-
-/* Subtle glow for cards on hover */
-[data-theme="dark"] .project-card-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-[data-theme="dark"] .project-card-hover:hover {
-  box-shadow: 0 0 25px rgba(59, 130, 246, 0.2);
+[data-theme="light"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60% 34% at 50% 0%, rgba(59, 130, 246, 0.055), transparent 72%),
+    radial-gradient(34% 48% at 0% 35%, rgba(59, 130, 246, 0.04), transparent 70%),
+    radial-gradient(34% 48% at 100% 30%, rgba(59, 130, 246, 0.04), transparent 70%);
 }

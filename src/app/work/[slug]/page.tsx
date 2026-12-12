@@ -15,7 +15,7 @@ import {
   Avatar,
   Line,
 } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
+import { baseURL, about, home, person, work } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
 import { Metadata } from "next";
@@ -47,7 +47,7 @@ export async function generateMetadata({
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
-    image: post.metadata.image || "/images/og/home.jpg",
+    image: post.metadata.image ?? work.image ?? home.image,
     path: `${work.path}/${post.slug}`,
   });
 }
@@ -83,9 +83,7 @@ export default async function Project({
         description={post.metadata.summary}
         datePublished={post.metadata.publishedAt}
         dateModified={post.metadata.publishedAt}
-        image={
-          post.metadata.image || "/images/og/home.jpg"
-        }
+        image={post.metadata.image ?? work.image ?? home.image}
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
@@ -119,20 +117,25 @@ export default async function Project({
         </Row>
       </Row>
       {post.metadata.images.length > 0 && (
-        <Media priority aspectRatio="16 / 9" radius="m" alt="image" src={post.metadata.images[0]} />
-      )}
-      {post.metadata.link && (
-        <Row horizontal="center" marginTop="16" marginBottom="16">
-          <Button
-            href={post.metadata.link}
-            target="_blank"
-            variant="primary"
-            size="m"
-            suffixIcon="arrowUpRightFromSquare"
-          >
-            {post.metadata.linkText || "View on GitHub"}
-          </Button>
-        </Row>
+        <div
+          style={{
+            width: "100%",
+            maxWidth: "760px",
+            margin: "0 auto",
+            borderRadius: "14px",
+            overflow: "hidden",
+            border: "1px solid var(--v2-border)",
+            background: "var(--v2-surface)",
+          }}
+        >
+          <Media
+            priority
+            aspectRatio="16 / 9"
+            alt={post.metadata.title}
+            src={post.metadata.images[0]}
+            style={{ borderRadius: "14px" }}
+          />
+        </div>
       )}
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
         <CustomMDX source={post.content} />

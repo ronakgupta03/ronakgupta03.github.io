@@ -1,0 +1,35 @@
+---
+title: "DIY Monitor Ambient Light"
+subtitle: "Real-Time Monitor Sync Ambilight with ESP32, WLED, and HyperHDR"
+publishedAt: "2026-10-18"
+summary: "Designed and built a sub-50ms DIY monitor ambient lighting system combining HyperHDR PipeWire edge capture, local Wi-Fi UDP/DDP streaming, an ESP32 running WLED, and 60 LED/m WS2812B strips."
+tag: "ESP32 · WLED · HyperHDR · PipeWire · WS2812B · Shell"
+metric: "<50 ms Sync Latency"
+images:
+  - "/images/projects/diy-monitor-ambient-light.svg"
+team:
+  - name: "Ronak Gupta"
+    role: "Embedded & Linux Hardware Builder"
+    avatar: "/images/profile.svg"
+    linkedIn: "https://www.linkedin.com/in/ronak-gupta-760563215/"
+link: "https://github.com/ronakgupta03/diy-monitor-ambient-light"
+linkText: "Source"
+---
+
+## Overview
+DIY Monitor Ambient Light is a real-time monitor sync (Ambilight) hardware and software build using an ESP32 microcontroller, WS2812B addressable LEDs, WLED firmware, and HyperHDR. It samples screen border colors in real time and projects responsive bias lighting behind the monitor with under 50 ms of end-to-end latency.
+
+## Architecture
+The pipeline streams border color telemetry from the desktop compositor to the LED strip over the local network:
+
+- **Screen Edge Capture (HyperHDR)**: Captures monitor border colors using hardware-accelerated PipeWire on Linux Wayland (as well as X11, Windows DXGI, and macOS).
+- **Low-Latency Transport**: Streams real-time LED frame data over local Wi-Fi using UDP/DDP to an ESP32 running WLED firmware.
+- **Hardware Circuit**: Drives a 60 LED/m WS2812B strip from ESP32 GPIO 18 through a 330–470 Ω data-line damping resistor, powered by a shared-ground 5V DC supply with software power limiting configured in WLED.
+
+## Key Features
+- **Tuned Configuration Presets (`configs/`)**: Ships ready-to-import `hyperhdr-tuned-settings.json` and `wled-preset-config.json` files for color calibration, smoothing, and power limits.
+- **Linux Wayland Helper Scripts (`scripts/`)**: Includes `launch-hyperhdr-wayland.sh` and `setup-serial-permissions.sh` to streamline Wayland PipeWire capture and ESP32 flashing setup.
+- **Standalone Smart Bias Lighting**: Automatically falls back to WLED's 100+ built-in lighting effects and presets when the host PC is powered off.
+
+## Links
+- [GitHub Repository →](https://github.com/ronakgupta03/diy-monitor-ambient-light)

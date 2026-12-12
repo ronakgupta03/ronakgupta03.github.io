@@ -30,7 +30,13 @@ declare global {
   }
 }
 
-export const InteractiveBackground: React.FC = () => {
+interface InteractiveBackgroundProps {
+  darkDotsEnabled?: boolean;
+}
+
+export const InteractiveBackground: React.FC<InteractiveBackgroundProps> = ({
+  darkDotsEnabled = true,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
@@ -57,12 +63,22 @@ export const InteractiveBackground: React.FC = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let cancelled = false;
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    dotsStore.init(width, height);
+    const codeFont =
+      getComputedStyle(document.documentElement).getPropertyValue("--font-code").trim() ||
+      '"JetBrains Mono", monospace';
+
+    const showDarkFx = theme === "dark" && darkDotsEnabled;
+    if (showDarkFx) {
+      dotsStore.init(width, height);
+    } else {
+      dotsStore.clear();
+    }
 
     const maxDistance = 145;
     const mouseConnectDistance = 175;
@@ -131,6 +147,9 @@ export const InteractiveBackground: React.FC = () => {
         ctx.stroke();
       }
 
+      if (!dotsStore.initialized) {
+        dotsStore.init(width, height);
+      }
       const nodes = dotsStore.dots;
 
       // Update nodes
@@ -202,14 +221,14 @@ export const InteractiveBackground: React.FC = () => {
     };
 
     let t = 0;
-    const renderLight = () => {
+    const renderBlueprintGrid = (isDark: boolean) => {
       ctx.clearRect(0, 0, width, height);
       t += 0.015;
 
       const cols = Math.ceil(width / cellSize);
       const rows = Math.ceil(height / cellSize);
 
-      ctx.font = '12px "Geist Mono", monospace';
+      ctx.font = `12px ${codeFont}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
@@ -223,7 +242,9 @@ export const InteractiveBackground: React.FC = () => {
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(37, 99, 235, ${p.alpha * 0.3})`;
+        ctx.strokeStyle = isDark
+          ? `rgba(56, 189, 248, ${p.alpha * 0.4})`
+          : `rgba(37, 99, 235, ${p.alpha * 0.3})`;
         ctx.lineWidth = 1.5;
         ctx.stroke();
       }
@@ -265,12 +286,16 @@ export const InteractiveBackground: React.FC = () => {
           const char = blueprintGlyphs[glyphIdx];
 
           let alpha = 0.06 + Math.abs(wave) * 0.04 + proximityBoost * 0.35 + pulseBoost * 0.3;
-          alpha = Math.min(0.55, alpha);
+          alpha = Math.min(isDark ? 0.48 : 0.55, alpha);
 
           if (proximityBoost > 0.2 || pulseBoost > 0.15) {
-            ctx.fillStyle = `rgba(37, 99, 235, ${alpha})`;
+            ctx.fillStyle = isDark
+              ? `rgba(56, 189, 248, ${alpha})`
+              : `rgba(37, 99, 235, ${alpha})`;
           } else {
-            ctx.fillStyle = `rgba(100, 116, 139, ${alpha})`;
+            ctx.fillStyle = isDark
+              ? `rgba(148, 163, 184, ${alpha * 0.72})`
+              : `rgba(100, 116, 139, ${alpha})`;
           }
 
           ctx.fillText(char, x, y);
@@ -279,24 +304,33 @@ export const InteractiveBackground: React.FC = () => {
     };
 
     const loop = () => {
+      if (cancelled) return;
       animationFrameId = requestAnimationFrame(loop);
-      if (theme === "light") {
-        renderLight();
-      } else {
+      if (showDarkFx) {
         renderDark();
+      } else {
+        renderBlueprintGrid(theme === "dark");
       }
     };
 
     animationFrameId = requestAnimationFrame(loop);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(animationFrameId);
+      ctx.clearRect(0, 0, width, height);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("click", handleClick);
     };
-  }, [theme]);
+  }, [theme, darkDotsEnabled]);
+
+  useEffect(() => {
+    return () => {
+      dotsStore.clear();
+    };
+  }, []);
 
   return <canvas ref={canvasRef} className={styles.canvasBackground} aria-hidden="true" />;
 };

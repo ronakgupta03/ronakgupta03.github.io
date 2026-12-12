@@ -32,4 +32,8 @@ export const dotsStore = {
       this.dots.splice(index, 1);
     }
   },
+  clear() {
+    this.dots = [];
+    this.initialized = false;
+  },
 };

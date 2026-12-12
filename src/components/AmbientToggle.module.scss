@@ -1,0 +1,61 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-m, 8px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--v2-ink-muted, var(--neutral-on-background-weak));
+  font-family: var(--font-code, monospace);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    background: var(--neutral-alpha-weak, var(--v2-surface-hover));
+    color: var(--v2-ink-strong, var(--neutral-on-background-strong));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-border-strong, currentColor);
+    outline-offset: 2px;
+  }
+}
+
+.active {
+  color: var(--v2-ink-strong, var(--neutral-on-background-strong));
+  border-color: var(--v2-border, var(--neutral-alpha-weak));
+  background: var(--v2-surface, transparent);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--v2-ink-muted, #8b93a1);
+  opacity: 0.55;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.dotActive {
+  background: #22c55e;
+  opacity: 1;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.55);
+}
+
+.label {
+  display: inline-block;
+}

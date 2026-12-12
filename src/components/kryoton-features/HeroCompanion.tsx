@@ -41,7 +41,8 @@ export const HeroCompanion: React.FC = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let cancelled = false;
     let width = (canvas.width = container.clientWidth);
     let height = (canvas.height = container.clientHeight);
 
@@ -114,6 +115,7 @@ export const HeroCompanion: React.FC = () => {
     let frameCount = 0;
 
     const render = () => {
+      if (cancelled) return;
       animationFrameId = requestAnimationFrame(render);
       frameCount++;
 
@@ -330,10 +332,18 @@ export const HeroCompanion: React.FC = () => {
     animationFrameId = requestAnimationFrame(render);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(animationFrameId);
+      ctx.clearRect(0, 0, width, height);
       window.removeEventListener("resize", handleResize);
     };
   }, [theme]);
+
+  useEffect(() => {
+    return () => {
+      dotsStore.clear();
+    };
+  }, []);
 
   if (theme !== "dark") {
     return null;

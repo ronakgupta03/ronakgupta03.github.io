@@ -89,16 +89,16 @@ const about: About = {
     title: "Activities & Leadership",
     experiences: [
       {
-        company: "ADVAIT VSET",
-        timeframe: "Past",
-        role: "Technical Lead",
+        company: "Srijan",
+        timeframe: "Present",
+        role: "Corporate Affairs & Public Relations",
         achievements: [],
         images: [],
       },
       {
-        company: "Srijan",
-        timeframe: "Present",
-        role: "Corporate Affairs & Public Relations",
+        company: "ADVAIT VSET",
+        timeframe: "Past",
+        role: "Technical Lead",
         achievements: [],
         images: [],
       },
@@ -226,20 +226,20 @@ const about: About = {
           <Column gap="8">
             <Row gap="24" wrap padding="24" border="neutral-medium" radius="l" background="surface">
               <Column gap="4">
-                <Text variant="heading-strong-l" onBackground="neutral-strong">1193</Text>
+                <Text variant="heading-strong-l" onBackground="neutral-strong">1052</Text>
                 <Text variant="body-default-xs" onBackground="neutral-weak">Current Rating</Text>
               </Column>
               <Column gap="4">
-                <Text variant="heading-strong-l" onBackground="neutral-strong">1193</Text>
+                <Text variant="heading-strong-l" onBackground="neutral-strong">1088</Text>
                 <Text variant="body-default-xs" onBackground="neutral-weak">Max Rating</Text>
               </Column>
               <Column gap="4">
-                <Text variant="heading-strong-l" onBackground="neutral-strong">248+</Text>
+                <Text variant="heading-strong-l" onBackground="neutral-strong">200+</Text>
                 <Text variant="body-default-xs" onBackground="neutral-weak">Problems Solved</Text>
               </Column>
               <Column gap="4">
                 <Text variant="heading-strong-l" onBackground="neutral-strong">Newbie</Text>
-                <Text variant="body-default-xs" onBackground="neutral-weak">Rank (7 to Pupil)</Text>
+                <Text variant="body-default-xs" onBackground="neutral-weak">Rank</Text>
               </Column>
             </Row>
             <Text onBackground="brand-strong">
@@ -295,18 +295,124 @@ type BioSegment = {
   hi?: boolean;
 };
 
+type CommunityEntry = {
+  organization: string;
+  role: string;
+  timeframe: string;
+  highlights: string[];
+};
+
+type BuildingProject = {
+  name: string;
+  status: string;
+  date: string;
+  stack: string;
+  summary: string;
+  github: string;
+};
+
 const homeV2: {
+  greeting: string;
+  bioParagraphs: BioSegment[][];
+  tagline: string;
   resumeUrl: string;
+  currentFocus: string[];
   availability: {
     status: string;
     subline: string;
   };
+  building: BuildingProject[];
+  currently: string[];
+  community: CommunityEntry[];
 } = {
+  greeting: "Hi there, I'm Ronak.",
+  bioParagraphs: [
+    [
+      { text: "I'm a 3rd\u2011year " },
+      { text: "Computer Science Engineering", hi: true },
+      { text: " student at " },
+      { text: "VIPS\u2011TC, New Delhi", hi: true },
+      { text: ". I enjoy building technical projects from first principles to understand how software actually behaves beneath the abstractions." },
+    ],
+    [
+      { text: "Most of my time goes into " },
+      { text: "systems programming", hi: true },
+      { text: " — writing storage engines, native C\u2060/\u2060SDL2 graphics, and cryptographic utilities in " },
+      { text: "C, C\u2060+\u2060+, Rust, and Java", hi: true },
+      { text: " — alongside shipping full\u2011stack web infrastructure with PostgreSQL." },
+    ],
+    [
+      { text: "Outside of coursework, I sharpen problem\u2011solving through " },
+      { text: "competitive programming", hi: true },
+      { text: " on Codeforces and explore " },
+      { text: "AI\u2060/\u2060ML & LLM tooling", hi: true },
+      { text: ", combining mathematical foundations with practical engineering." },
+    ],
+  ],
+  tagline: "Peeling back the next layer of abstraction — one page, packet, or proof at a time.",
   resumeUrl: "https://drive.google.com/file/d/1DRVAy4K30my7DVrOJF2Xeth5tTcFLXL1/view?usp=sharing",
+  currentFocus: [
+    "Systems & database internals",
+    "Competitive programming & algorithms",
+    "AI\u2060/\u2060ML & full\u2011stack tooling",
+  ],
   availability: {
     status: "Open to SWE & Systems internships",
     subline: "New Delhi, India · 2026\u2060–\u20602027",
   },
+  building: [
+    {
+      name: "Litmus — Evidence-Grounded Local AI Interview Engine",
+      status: "In progress",
+      date: "Dec 2026",
+      stack: "python · llama-cpp · tree-sitter",
+      summary:
+        "Offline technical interviewer that inspects real Git history, AST symbols, and build logs before asking a single question. Pairs zero-VRAM deterministic code forensics with grammar-constrained local GGUF inference (Qwen2.5-Coder-7B) on a single T4 GPU — zero cloud APIs, exact file/line/commit citations, prompt-injection isolation, and bit-for-bit reproducible verdicts under 20s/turn.",
+      github: "https://github.com/ronakgupta03/litmus",
+    },
+    {
+      name: "Linux Incident Triage Agent",
+      status: "In progress",
+      date: "Dec 2026",
+      stack: "Python · OpenAI SDK · Linux Logs",
+      summary:
+        "Incident triage and ops agent for parsing Linux error logs, diagnosing root causes, and inspecting structured LLM response envelopes.",
+      github: "https://github.com/ronakgupta03/Linux-Incident-Triage-Agent",
+    },
+  ],
+  currently: [
+    "Building Litmus — Evidence-Grounded Local AI Interview Engine (python · llama-cpp · tree-sitter) with zero-VRAM code forensics and local GGUF inference.",
+    "Developing Linux Incident Triage Agent — an incident triage & ops agent for analyzing Linux error logs and structured LLM outputs.",
+    "Practicing algorithmic problem solving and rated contests on Codeforces while tracking consistency on Codolio.",
+    "Coordinating industry outreach, partnerships, and campus events at Srijan.",
+  ],
+  community: [
+    {
+      organization: "Srijan",
+      role: "Corporate Affairs & Public Relations",
+      timeframe: "Present",
+      highlights: [
+        "Managing external partnerships, speaker outreach, and corporate communications for campus events.",
+      ],
+    },
+    {
+      organization: "ADVAIT VSET",
+      role: "Technical Lead",
+      timeframe: "Past",
+      highlights: [
+        "Led technical direction, workshops, and peer engineering initiatives for the student tech community at VIPS\u2011TC.",
+        "Mentored juniors on systems fundamentals, Git workflows, and shipping end\u2011to\u2011end projects.",
+      ],
+    },
+    {
+      organization: "Freedom Employability Academy",
+      role: "Assistant to Facilitator and Mentor",
+      timeframe: "Past",
+      highlights: [
+        "Supported a cohort of 20 students during training sessions by facilitating discussions and learning activities.",
+      ],
+    },
+  ],
 };
 
 type AboutSelectedWork = {

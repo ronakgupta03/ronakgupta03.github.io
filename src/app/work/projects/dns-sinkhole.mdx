@@ -1,0 +1,37 @@
+---
+title: "DNS Sinkhole"
+subtitle: "Concurrent Go UDP DNS Sinkhole with Custom RFC 1035 Parser & Live Dashboard"
+publishedAt: "2026-11-19"
+summary: "Built a concurrent Go UDP DNS sinkhole from scratch using only the Go standard library, featuring a custom RFC 1035 binary wire parser, O(1) wildcard blocklist engine, TTL-aware LRU cache, JSONL telemetry, and an embedded live web dashboard."
+tag: "Go · RFC 1035 · UDP · LRU Cache · Web Dashboard"
+metric: "Zero-Dependency Go Networking"
+images:
+  - "/images/projects/dns-sinkhole.svg"
+team:
+  - name: "Ronak Gupta"
+    role: "Systems & Network Engineer"
+    avatar: "/images/profile.svg"
+    linkedIn: "https://www.linkedin.com/in/ronak-gupta-760563215/"
+link: "https://github.com/ronakgupta03/dns-sinkhole"
+linkText: "Source"
+---
+
+## Overview
+DNS Sinkhole is a concurrent UDP DNS server written in pure Go (`net`, `encoding/binary`) that intercepts and filters DNS queries at the wire level. Rather than wrapping an external DNS library, it implements RFC 1035 packet parsing and response construction directly, paired with an embedded real-time dashboard and structured JSONL telemetry.
+
+## Architecture
+Incoming queries on UDP port 53 are handled concurrently across Go goroutines through a four-stage pipeline:
+
+- **RFC 1035 Wire Codec (`internal/dns/packet.go`)**: Parses and builds raw DNS binary frames, handling 12-byte header bitwise flags, `0xC0` name-compression pointer decoding, and transaction ID and TTL rewriting.
+- **Blocklist & Whitelist Engine (`internal/blocklist`)**: Performs O(1) map lookups with parent-subdomain wildcard matching, backed by an offline fallback list (`data/blocklist.txt`) and an online hosts updater. Blocked domains resolve immediately to `0.0.0.0`/`::` or `NXDOMAIN`.
+- **TTL-Aware LRU Cache (`internal/cache`)**: Stores upstream responses in a thread-safe LRU cache that tracks remaining TTLs and rewrites transaction IDs on cache hits.
+- **Upstream Forwarder & Failover**: Forwards cache misses over UDP with automatic secondary failover across upstream resolvers (`8.8.8.8:53` and `1.1.1.1:53`).
+
+## Key Features
+- **Embedded Live Web Dashboard (`internal/dashboard`)**: Streams query activity, block rates, and cache telemetry directly from the binary without external frontend hosting.
+- **Structured Telemetry (`internal/telemetry`)**: Persists query events in JSONL format for downstream inspection and auditing.
+- **Bundled Probe & Benchmark CLI (`cmd/dnsprobe`)**: Includes a command-line probe, raw hex packet inspector, and benchmark utility for validating wire correctness and latency.
+- **Technical Documentation**: Accompanied by a full project report (`DNS_Sinkhole_Project_Report.pdf`) and a Remotion presentation project (`video/`).
+
+## Links
+- [GitHub Repository →](https://github.com/ronakgupta03/dns-sinkhole)

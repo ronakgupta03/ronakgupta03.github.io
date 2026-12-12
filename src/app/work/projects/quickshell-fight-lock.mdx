@@ -1,0 +1,35 @@
+---
+title: "Quickshell Fight Lock"
+subtitle: "Fighting-Game Wayland Lock Screen for Quickshell"
+publishedAt: "2026-11-17"
+summary: "Built a fighting-game Wayland lock screen for Quickshell where every password keystroke lands a combo strike, backed by ext-session-lock-v1, PAM authentication, and 60 FPS pure QML Canvas skeletal animation."
+tag: "QML · Quickshell · Wayland · PAM · Python"
+metric: "60 FPS Pure QML Canvas"
+images:
+  - "/images/projects/quickshell-fight-lock.png"
+team:
+  - name: "Ronak Gupta"
+    role: "Linux Desktop & Graphics Developer"
+    avatar: "/images/profile.svg"
+    linkedIn: "https://www.linkedin.com/in/ronak-gupta-760563215/"
+link: "https://github.com/ronakgupta03/quickshell-fight-lock"
+linkText: "Source"
+---
+
+## Overview
+Quickshell Fight Lock is a fighting-game-inspired Wayland session lock screen for Quickshell, adapted from `VirgileHenry/fggreeter`. It turns password entry into an interactive combat sequence while preserving native Wayland locking security and PAM authentication.
+
+## Architecture
+The project combines Wayland session locking with a lightweight custom 2D skeletal animation pipeline:
+
+- **Wayland Session Lock & PAM**: Implements native locking via `ext-session-lock-v1` (`WlSessionLock`) and authenticates credentials through `PamContext` (`hyprlock` PAM configuration).
+- **Offline Skeletal Extraction (`scripts/extract_fighters.py`)**: Extracts 24 FPS skeletal choreography (`Idle`, `Hit.*`, `Windup.*`) from `fighters.glb` into a compact `fighters-anims.json` asset.
+- **Pure QML Canvas Renderer**: Interpolates the extracted keyframe animations at 60 FPS directly inside a pure QML `Canvas` without requiring Bevy or QtQuick3D runtime plugins.
+
+## Key Features
+- **Keystroke Combo System**: Every keystroke lands a strike on the opponent; rapid typing chains combos (`HIT`, `SUPER COMBO!`, `HYPER COMBO!`) accompanied by impact frames, shockwaves, sparks, and trauma-based camera and card shake.
+- **Win & Fail Finishers**: Submitting the password charges a windup animation—a valid password triggers a finisher that launches the login card off-screen and unlocks the session, while an incorrect password triggers an antagonist counter-attack and resets the state.
+- **IPC & Idle Integration**: Exposes IPC commands (`lock`, `preview`, `endPreview`, `toggleFight`, `status`) and integrates directly with `hypridle` for automatic screen locking.
+
+## Links
+- [GitHub Repository →](https://github.com/ronakgupta03/quickshell-fight-lock)

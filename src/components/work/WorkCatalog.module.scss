@@ -1,0 +1,589 @@
+@keyframes catalogEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pjPage {
+  width: 100%;
+  padding: 2rem 1rem 4.5rem;
+  animation: catalogEntrance 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pjInner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ── Centered Header ── */
+
+.pjHeader {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.pjHeading {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--v2-ink-strong);
+  margin: 0 0 12px;
+}
+
+.pjLead {
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--v2-ink-muted);
+  margin: 0 auto;
+  max-width: 56ch;
+}
+
+/* ── 3-Column Centered Layout ── */
+
+.pjLayout {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 760px) minmax(180px, 1fr);
+  column-gap: 32px;
+  margin-top: 2.75rem;
+  align-items: start;
+}
+
+/* ── Left Sticky Sidebar Nav ── */
+
+.pjNav {
+  max-width: 210px;
+  width: 100%;
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.pjNavLabel {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v2-ink-muted);
+  margin: 0 0 14px;
+}
+
+.pjNavGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pjNavGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pjNavHead {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--v2-ink-body);
+  text-decoration: none;
+  transition: color 160ms ease;
+
+  &:hover {
+    color: var(--v2-ink-strong);
+  }
+}
+
+.pjNavList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pjNavLink {
+  display: block;
+  padding: 4px 0 4px 12px;
+  border-left: 2px solid var(--v2-border);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--v2-ink-muted);
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+
+  &:hover {
+    color: var(--v2-ink-strong);
+    border-left-color: var(--v2-ink-muted);
+  }
+}
+
+.pjNavLinkActive {
+  color: var(--v2-ink-strong);
+  border-left-color: var(--v2-ink-strong);
+  font-weight: 600;
+}
+
+/* ── Main Content Column (760px) ── */
+
+.pjContent {
+  min-width: 0;
+}
+
+.pjSection {
+  scroll-margin-top: 96px;
+}
+
+.pjSection + .pjSection {
+  margin-top: 2.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--v2-border);
+}
+
+.pjSectionHeader {
+  margin-bottom: 1.25rem;
+}
+
+.pjSectionTitle {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--v2-ink-strong);
+  margin: 0 0 6px;
+}
+
+.pjSectionSub {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--v2-ink-muted);
+  margin: 0;
+}
+
+.pjCards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Project Card ── */
+
+.pjCard {
+  scroll-margin-top: 96px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--v2-border);
+  background: var(--v2-surface);
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease;
+
+  &:hover,
+  &.pjCardOpen {
+    border-color: color-mix(in srgb, var(--v2-ink-strong) 22%, transparent);
+    background: var(--v2-surface-hover);
+  }
+}
+
+.pjTop {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* ── Curved Project Image Frame (systemsofashish.com/project) ── */
+
+.pjThumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--v2-surface);
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    filter: saturate(0.88);
+    transition:
+      filter 250ms ease,
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+:global([data-theme="light"]) .pjThumb::after {
+  box-shadow: inset 0 0 0 1px rgba(36, 41, 48, 0.08);
+}
+
+.pjCard:hover .pjThumb img {
+  filter: none;
+  transform: scale(1.02);
+}
+
+/* ── Right Column Content ── */
+
+.pjInfo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pjMeta {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--v2-ink-muted);
+  margin: 0 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+}
+
+.pjMetaSep {
+  opacity: 0.6;
+}
+
+.pjStatus {
+  color: var(--v2-ink-body);
+  font-style: italic;
+}
+
+.pjTitle {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--v2-ink-strong);
+  margin: 0 0 8px;
+}
+
+.pjTitleLink {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--v2-ink-strong) 35%, transparent);
+    text-decoration-thickness: 1px;
+  }
+}
+
+.pjSummary {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--v2-ink-muted);
+  margin: 0 0 12px;
+}
+
+.pjResult {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--v2-ink-body);
+  margin: 0 0 12px;
+}
+
+.pjResultLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-ink-muted);
+  margin-right: 8px;
+}
+
+/* ── Links & Details Toggle ── */
+
+.pjLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 2px;
+}
+
+.pjActionLink {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--v2-ink-strong);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-underline-offset: 4px;
+  transition:
+    color 160ms ease,
+    opacity 160ms ease;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--v2-ink-strong) 35%, transparent);
+    text-decoration-thickness: 1px;
+  }
+}
+
+.pjToggle {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--v2-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 160ms ease;
+
+  &:hover {
+    color: var(--v2-ink-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v2-ink-strong);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.pjToggleOpen {
+  color: var(--v2-ink-strong);
+}
+
+.pjChev {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1.5px) rotate(45deg);
+  transition: transform 280ms ease;
+}
+
+.pjChevOpen {
+  transform: translateY(1.5px) rotate(-135deg);
+}
+
+/* ── Expandable Details Accordion ── */
+
+.pjCollapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 360ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 240ms ease;
+}
+
+.pjCollapseOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.pjCollapseInner {
+  overflow: hidden;
+}
+
+.pjBody {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--v2-border);
+}
+
+.pjBodyHeading {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-ink-muted);
+  margin: 0 0 10px;
+}
+
+.pjDetailsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pjDetailsItem {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--v2-ink-body);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pjBullet {
+  color: var(--v2-ink-muted);
+  font-size: 11px;
+  line-height: 1.95;
+  flex-shrink: 0;
+}
+
+/* ── Responsive Breakpoints ── */
+
+@media (max-width: 1000px) {
+  .pjLayout {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2rem;
+  }
+
+  .pjNav {
+    position: static;
+    max-width: 760px;
+    max-height: none;
+    margin: 0 auto 2rem;
+    overflow: visible;
+  }
+
+  .pjNavLabel {
+    margin-bottom: 10px;
+  }
+
+  .pjNavGroups {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pjNavGroup {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .pjNavHead {
+    display: none;
+  }
+
+  .pjNavList {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .pjNavLink {
+    border-left: none;
+    border: 1px solid var(--v2-border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    white-space: nowrap;
+    background: var(--v2-surface);
+
+    &:hover {
+      border-color: var(--v2-ink-muted);
+    }
+  }
+
+  .pjNavLinkActive {
+    border-color: var(--v2-ink-strong);
+    background: var(--v2-surface-hover);
+  }
+
+  .pjContent {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .pjPage {
+    padding: 1.25rem 0.25rem 3.5rem;
+  }
+
+  .pjHeading {
+    font-size: 26px;
+  }
+
+  .pjLead {
+    font-size: 15.5px;
+  }
+
+  .pjCard {
+    padding: 16px;
+  }
+
+  .pjTop {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* ── Reduced Motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .pjPage {
+    animation: none;
+  }
+
+  .pjCard,
+  .pjThumb img,
+  .pjChev,
+  .pjCollapse,
+  .pjNavLink,
+  .pjNavHead,
+  .pjActionLink,
+  .pjToggle {
+    transition: none;
+  }
+
+  .pjCard:hover .pjThumb img {
+    transform: none;
+  }
+}

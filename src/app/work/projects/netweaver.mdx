@@ -1,0 +1,36 @@
+---
+title: "NetWeaver"
+subtitle: "Per-Application Network Interface Routing System for Linux"
+publishedAt: "2026-11-17"
+summary: "Engineered a per-application Linux network routing system in Go and C eBPF using cgroups v2, eBPF cgroup_skb, nftables fallback, Policy-Based Routing, and a Bubbletea TUI to bind apps to specific network interfaces without restarts."
+tag: "Go · eBPF · cgroups v2 · nftables · PBR · Bubbletea TUI"
+metric: "Zero-Leak Per-App Routing"
+images:
+  - "/images/projects/netweaver.svg"
+team:
+  - name: "Ronak Gupta"
+    role: "Systems & Linux Networking Engineer"
+    avatar: "/images/profile.svg"
+    linkedIn: "https://www.linkedin.com/in/ronak-gupta-760563215/"
+link: "https://github.com/ronakgupta03/netweaver"
+linkText: "Source"
+---
+
+## Overview
+NetWeaver is a per-application network interface routing system for Linux written in Go and C (eBPF). It enables binding individual applications or process trees to specific network interfaces, VPN tunnels, or smart routing profiles without restarting running applications or modifying the global default gateway.
+
+## Architecture
+NetWeaver separates privileged kernel control from user-facing interfaces using a split daemon/client model:
+
+- **Privileged Daemon (`netweaverd`)**: Runs as root and manages Linux `cgroups v2`, eBPF/nftables packet marking, RTNetlink interface tracking, and Policy-Based Routing (PBR) tables.
+- **Unprivileged Client (`netweaver`)**: Communicates with `netweaverd` over a Unix domain socket (`/run/netweaver/*.sock`) and provides a Bubbletea TUI, CLI, Waybar JSON status module, and an embedded SSE web dashboard on `127.0.0.1:8088`.
+- **Kernel Data Plane**: Places target processes into per-interface or per-process `cgroups v2` hierarchies. An eBPF `cgroup_skb` classifier (with automatic `nftables` fallback) applies `fwmark` tags, enforces per-app token-bucket egress rate limits and kill-switch drops, and steers packets through dedicated PBR routing tables.
+
+## Key Features
+- **Zero-Leak First-Packet Launcher (`netweaver run`)**: Places newly launched processes into their target cgroup before execution so even the very first packet obeys interface and kill-switch rules.
+- **Smart Virtual Profiles & Active Health Probing**: Supports intent-based profiles (`@low-latency`, `@high-bandwidth`, `@unmetered`, `@bulk`) driven by RTNetlink hotplug events, continuous RTT/jitter/loss probing, and `failover`/`strict` per-process policies.
+- **VPN, DNS & Split-Tunneling**: Handles gateway-less L3 VPN/tunnel interfaces (`wg0`, `tun0`), per-interface DNS DNAT isolation, and domain/CIDR split-tunneling.
+- **Metered Quotas**: Enforces daily metered bandwidth quotas with automatic quarantine when limits are exceeded.
+
+## Links
+- [GitHub Repository →](https://github.com/ronakgupta03/netweaver)

@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./CodeforcesChart.module.scss";
+
+const CHART_PADDING = { top: 14, right: 66, bottom: 18, left: 42 };
 
 interface ContestRecord {
   contestId: number;
@@ -116,7 +118,7 @@ export const CodeforcesChart: React.FC = () => {
     return "Newbie";
   };
 
-  const ratings = contests.map((c) => c.newRating);
+  const ratings = useMemo(() => contests.map((c) => c.newRating), [contests]);
   const currentRating = ratings[ratings.length - 1] ?? 1193;
   const peakRating = Math.max(...ratings, 1193);
   const contestCount = contests.length;
@@ -128,112 +130,134 @@ export const CodeforcesChart: React.FC = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = window.devicePixelRatio || 1;
-    const width = canvas.parentElement?.clientWidth || 700;
-    const height = 280;
+    const draw = () => {
+      const parent = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const width = parent?.clientWidth || 700;
+      const rawHeight = parent?.clientHeight || 195;
+      const height = Math.min(215, Math.max(175, rawHeight));
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    ctx.scale(dpr, dpr);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    ctx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
-    const padding = { top: 25, right: 65, bottom: 35, left: 50 };
-    const chartW = width - padding.left - padding.right;
-    const chartH = height - padding.top - padding.bottom;
+      const padding = CHART_PADDING;
+      const chartW = width - padding.left - padding.right;
+      const chartH = height - padding.top - padding.bottom;
 
-    const minR = Math.max(0, Math.floor((Math.min(...ratings) - 80) / 100) * 100);
-    const maxR = Math.ceil((Math.max(...ratings, 1250) + 80) / 100) * 100;
+      const minR = Math.max(0, Math.floor((Math.min(...ratings) - 80) / 100) * 100);
+      const maxR = Math.ceil((Math.max(...ratings, 1250) + 80) / 100) * 100;
 
-    const getX = (index: number) => padding.left + (index / Math.max(1, contests.length - 1)) * chartW;
-    const getY = (rating: number) => padding.top + (1 - (rating - minR) / (maxR - minR)) * chartH;
+      const getX = (index: number) => padding.left + (index / Math.max(1, contests.length - 1)) * chartW;
+      const getY = (rating: number) => padding.top + (1 - (rating - minR) / (maxR - minR)) * chartH;
 
-    // Division Bands
-    const divisions = [
-      { min: 0, max: 1200, label: "Newbie", col: "rgba(148, 163, 184, 0.05)" },
-      { min: 1200, max: 1400, label: "Pupil", col: "rgba(34, 197, 94, 0.08)" },
-      { min: 1400, max: 1600, label: "Specialist", col: "rgba(6, 182, 212, 0.08)" },
-      { min: 1600, max: 1900, label: "Expert", col: "rgba(59, 130, 246, 0.08)" },
-    ];
+      // Division Bands
+      const divisions = [
+        { min: 0, max: 1200, label: "Newbie", col: "rgba(148, 163, 184, 0.05)" },
+        { min: 1200, max: 1400, label: "Pupil", col: "rgba(34, 197, 94, 0.08)" },
+        { min: 1400, max: 1600, label: "Specialist", col: "rgba(6, 182, 212, 0.08)" },
+        { min: 1600, max: 1900, label: "Expert", col: "rgba(59, 130, 246, 0.08)" },
+      ];
 
-    divisions.forEach((div) => {
-      const topY = getY(Math.min(div.max, maxR));
-      const btmY = getY(Math.max(div.min, minR));
-      const bandHeight = btmY - topY;
+      const codeFont =
+        getComputedStyle(document.documentElement).getPropertyValue("--font-code").trim() ||
+        '"JetBrains Mono", monospace';
 
-      if (bandHeight > 0 && topY < height - padding.bottom) {
-        ctx.fillStyle = div.col;
-        ctx.fillRect(padding.left, topY, chartW, bandHeight);
+      divisions.forEach((div) => {
+        const topY = getY(Math.min(div.max, maxR));
+        const btmY = getY(Math.max(div.min, minR));
+        const bandHeight = btmY - topY;
 
-        // Division Label
-        ctx.fillStyle = "rgba(148, 163, 184, 0.4)";
-        ctx.font = '10px "Geist Mono", monospace';
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        ctx.fillText(div.label, padding.left + chartW + 8, (topY + btmY) / 2);
+        if (bandHeight > 0 && topY < height - padding.bottom) {
+          ctx.fillStyle = div.col;
+          ctx.fillRect(padding.left, topY, chartW, bandHeight);
+
+          // Division Label
+          ctx.fillStyle = "rgba(148, 163, 184, 0.45)";
+          ctx.font = `10px ${codeFont}`;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(div.label, padding.left + chartW + 6, (topY + btmY) / 2);
+        }
+      });
+
+      // Horizontal Grid Lines
+      ctx.lineWidth = 1;
+      for (let r = minR; r <= maxR; r += 200) {
+        const y = getY(r);
+        if (y >= padding.top && y <= height - padding.bottom) {
+          ctx.strokeStyle = theme === "light" ? "rgba(0, 0, 0, 0.08)" : "rgba(255, 255, 255, 0.06)";
+          ctx.beginPath();
+          ctx.moveTo(padding.left, y);
+          ctx.lineTo(padding.left + chartW, y);
+          ctx.stroke();
+
+          ctx.fillStyle = theme === "light" ? "rgba(71, 85, 105, 0.8)" : "rgba(148, 163, 184, 0.6)";
+          ctx.font = `10px ${codeFont}`;
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(r), padding.left - 8, y);
+        }
       }
-    });
 
-    // Horizontal Grid Lines
-    ctx.lineWidth = 1;
-    for (let r = minR; r <= maxR; r += 200) {
-      const y = getY(r);
-      if (y >= padding.top && y <= height - padding.bottom) {
-        ctx.strokeStyle = theme === "light" ? "rgba(0, 0, 0, 0.08)" : "rgba(255, 255, 255, 0.06)";
-        ctx.beginPath();
-        ctx.moveTo(padding.left, y);
-        ctx.lineTo(padding.left + chartW, y);
-        ctx.stroke();
+      // Gradient below the line
+      const gradient = ctx.createLinearGradient(0, padding.top, 0, height - padding.bottom);
+      gradient.addColorStop(0, theme === "light" ? "rgba(37, 99, 235, 0.22)" : "rgba(59, 130, 246, 0.35)");
+      gradient.addColorStop(1, "rgba(59, 130, 246, 0.0)");
 
-        ctx.fillStyle = theme === "light" ? "rgba(71, 85, 105, 0.8)" : "rgba(148, 163, 184, 0.6)";
-        ctx.font = '10px "Geist Mono", monospace';
-        ctx.textAlign = "right";
-        ctx.textBaseline = "middle";
-        ctx.fillText(String(r), padding.left - 8, y);
-      }
-    }
-
-    // Gradient below the line
-    const gradient = ctx.createLinearGradient(0, padding.top, 0, height - padding.bottom);
-    gradient.addColorStop(0, theme === "light" ? "rgba(37, 99, 235, 0.22)" : "rgba(59, 130, 246, 0.35)");
-    gradient.addColorStop(1, "rgba(59, 130, 246, 0.0)");
-
-    ctx.beginPath();
-    ctx.moveTo(getX(0), getY(ratings[0]));
-    for (let i = 1; i < contests.length; i++) {
-      ctx.lineTo(getX(i), getY(ratings[i]));
-    }
-    ctx.lineTo(getX(contests.length - 1), height - padding.bottom);
-    ctx.lineTo(getX(0), height - padding.bottom);
-    ctx.closePath();
-    ctx.fillStyle = gradient;
-    ctx.fill();
-
-    // Rating Line
-    ctx.beginPath();
-    ctx.moveTo(getX(0), getY(ratings[0]));
-    for (let i = 1; i < contests.length; i++) {
-      ctx.lineTo(getX(i), getY(ratings[i]));
-    }
-    ctx.strokeStyle = getRankColor(currentRating);
-    ctx.lineWidth = 2.5;
-    ctx.lineJoin = "round";
-    ctx.stroke();
-
-    // Points
-    contests.forEach((c, idx) => {
-      const x = getX(idx);
-      const y = getY(c.newRating);
       ctx.beginPath();
-      ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = getRankColor(c.newRating);
-      ctx.strokeStyle = theme === "light" ? "#ffffff" : "#090d16";
-      ctx.lineWidth = 1.5;
+      ctx.moveTo(getX(0), getY(ratings[0]));
+      for (let i = 1; i < contests.length; i++) {
+        ctx.lineTo(getX(i), getY(ratings[i]));
+      }
+      ctx.lineTo(getX(contests.length - 1), height - padding.bottom);
+      ctx.lineTo(getX(0), height - padding.bottom);
+      ctx.closePath();
+      ctx.fillStyle = gradient;
       ctx.fill();
+
+      // Rating Line
+      ctx.beginPath();
+      ctx.moveTo(getX(0), getY(ratings[0]));
+      for (let i = 1; i < contests.length; i++) {
+        ctx.lineTo(getX(i), getY(ratings[i]));
+      }
+      ctx.strokeStyle = getRankColor(currentRating);
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = "round";
       ctx.stroke();
+
+      // Points
+      contests.forEach((c, idx) => {
+        const x = getX(idx);
+        const y = getY(c.newRating);
+        ctx.beginPath();
+        ctx.arc(x, y, 3.25, 0, Math.PI * 2);
+        ctx.fillStyle = getRankColor(c.newRating);
+        ctx.strokeStyle = theme === "light" ? "#ffffff" : "#090d16";
+        ctx.lineWidth = 1.5;
+        ctx.fill();
+        ctx.stroke();
+      });
+    };
+
+    draw();
+
+    const parent = canvas.parentElement;
+    if (!parent || typeof ResizeObserver === "undefined") return;
+
+    const resizeObserver = new ResizeObserver(() => {
+      draw();
     });
+    resizeObserver.observe(parent);
+
+    return () => {
+      resizeObserver.disconnect();
+    };
   }, [contests, currentRating, ratings, theme]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -245,8 +269,8 @@ export const CodeforcesChart: React.FC = () => {
     const mouseY = e.clientY - rect.top;
 
     const width = rect.width;
-    const height = 280;
-    const padding = { top: 25, right: 65, bottom: 35, left: 50 };
+    const height = rect.height;
+    const padding = CHART_PADDING;
     const chartW = width - padding.left - padding.right;
     const chartH = height - padding.top - padding.bottom;
 

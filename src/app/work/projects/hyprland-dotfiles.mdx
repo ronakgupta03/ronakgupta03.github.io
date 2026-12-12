@@ -1,0 +1,30 @@
+---
+title: "Hyprland Dotfiles"
+publishedAt: "2026-10-12"
+summary: "Material You Hyprland & SwayFX desktop environment themed end-to-end from the wallpaper via matugen — with a custom Quickshell QML layer, Waybar, live settings hub, and NVIDIA RTX 2050 tuning."
+images:
+  - "/images/projects/hyprland-dotfiles.svg"
+tag: "Hyprland · Quickshell · QML · matugen · Waybar · SwayFX"
+metric: "Oct 2026 – Present · Continuously Updated"
+link: "https://github.com/ronakgupta03/hyprland-dotfiles"
+linkText: "Source"
+---
+
+## Overview
+
+**hyprland-dotfiles** is my continuously evolving Linux desktop environment (`Oct 2026 – Present`), built from composable, single-purpose pieces: **Waybar** for the top bar, **rofi** for quick menus, **matugen** for dynamic Material You color generation, and a custom **Quickshell (QML)** shell layer for everything else.
+
+Picking any wallpaper live-recolors the bar, Quickshell widgets, terminals, GTK and Qt applications, window borders, lock screen, and desktop audio visualizer with **zero restart**.
+
+## Architecture & Dual-Session Coexistence
+
+- **Dynamic Wallpaper-Driven Theming**: `matugen` derives a full Material You palette from the active wallpaper; browsing the `Super+Shift+W` wallpaper carousel cross-fades previews and updates window borders and bar colors live.
+- **Hyprland & SwayFX Coexistence**: Configured for dual-session coexistence with 1:1 Sway keybind mappings, NVIDIA GeForce RTX 2050 compatibility, and clean display scaling.
+- **Live Settings Hub (`Super+,`)**: Adjust gaps, borders, rounding, blur, and display mode/scale/position/VRR live without restarting the compositor.
+
+## Key Quickshell Modules
+
+- **Dashboard (`Super+D`)**: Overview, media player with album art, 7-day weather, notifications, system gauges, tasks with a focus timer, and a GitHub tab for repos, PRs, and issues.
+- **Control Centre**: Quick toggles for Wi-Fi, Bluetooth, audio devices, dark/light mode, Do Not Disturb, Night Light, and power profiles.
+- **Notifications, OSD & Lock Screen**: Custom notification daemon (`Super+N`), volume/media/keyboard-layout OSD, and `ext-session-lock` + PAM lock screen with automatic `hyprlock` fallback.
+- **Capture, Keybinds & Desktop Widgets**: `Super+Shift+S` capture menu with `gpu-screen-recorder`, searchable/rebindable `Super+/` keybind menu, plus toggleable desktop clock, `cava` audio visualizer, and synced lyrics.

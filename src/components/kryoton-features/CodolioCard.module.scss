@@ -3,7 +3,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 1rem 1.15rem;
   border-radius: 12px;
   background: #090d16;
   border: 1px solid rgba(59, 130, 246, 0.25);
@@ -24,11 +24,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.6rem;
 }
 
 .brandLink {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 800;
   color: #f8fafc;
   text-decoration: none;
@@ -44,7 +44,7 @@
 }
 
 .cardTag {
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   letter-spacing: 0.14em;
   color: #64748b;
   font-weight: 700;
@@ -54,7 +54,7 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  margin: 0 auto 1.25rem;
+  margin: 0 auto 0.75rem;
   background: rgba(15, 23, 42, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
@@ -65,12 +65,12 @@
 .tabBtn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
+  gap: 5px;
+  padding: 5px 12px;
   background: transparent;
   border: none;
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: #94a3b8;
   cursor: pointer;
@@ -84,8 +84,8 @@
 }
 
 .tabIcon {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 
 .activeTab {
@@ -109,14 +109,14 @@
 }
 
 .avatarWrap {
-  width: 90px;
-  height: 90px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  border: 3px solid #10b981;
+  border: 2.5px solid #10b981;
   padding: 2px;
   background: #0f172a;
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
-  margin-bottom: 0.75rem;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+  margin-bottom: 0.45rem;
 }
 
 .avatarImg {
@@ -129,20 +129,21 @@
 .nameRow {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 0.35rem;
+  gap: 5px;
+  margin-bottom: 0.2rem;
 }
 
 .userName {
-  font-size: 1.15rem;
+  font-size: 0.98rem;
   font-weight: 800;
   color: #f8fafc;
   letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .verifiedCheck {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   color: #10b981;
 }
 
@@ -152,41 +153,41 @@
   color: #34d399;
   border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: 999px;
-  padding: 3px 12px;
-  font-size: 0.76rem;
+  padding: 2px 10px;
+  font-size: 0.68rem;
   font-weight: 600;
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.55rem;
 }
 
 .statsGridTwo {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 1.1rem;
+  gap: 8px;
+  margin-bottom: 0.55rem;
 }
 
 .statsGridThree {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 1.1rem;
+  gap: 6px;
+  margin-bottom: 0.55rem;
 }
 
 .statBox {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   background: rgba(15, 23, 42, 0.6);
-  padding: 8px 6px;
+  padding: 5px 6px;
   display: flex;
   flex-direction: column;
 }
 
 .statLabel {
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   font-weight: 600;
-  margin-bottom: 2px;
+  margin-bottom: 1px;
 }
 
 .statYellow .statLabel {
@@ -198,29 +199,29 @@
 }
 
 .statNumber {
-  font-size: 1.45rem;
+  font-size: 1.1rem;
   font-weight: 800;
   color: #f8fafc;
   line-height: 1.1;
 }
 
 .findText {
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   color: #64748b;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.35rem;
 }
 
 .platformIcons {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 1rem;
+  gap: 8px;
+  margin-bottom: 0.5rem;
 }
 
 .platformCircle {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -240,8 +241,8 @@
 }
 
 .platformImg {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   object-fit: contain;
   display: block;
 }
@@ -255,15 +256,16 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
+  margin-top: auto;
 }
 
 .chip {
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   color: #34d399;
   background: rgba(16, 185, 129, 0.08);
   border: 1px solid rgba(16, 185, 129, 0.25);
-  padding: 2px 7px;
+  padding: 1px 6px;
   border-radius: 4px;
 }
 

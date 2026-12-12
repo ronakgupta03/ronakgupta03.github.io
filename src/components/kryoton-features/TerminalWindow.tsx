@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, KeyboardEvent } from "react";
+import { homeV2 } from "@/resources/content";
 import styles from "./TerminalWindow.module.scss";
 
 interface OutputLine {
@@ -194,7 +195,7 @@ export const TerminalWindow: React.FC = () => {
             <div><strong>Email:</strong> <a href="mailto:ronakgupta3305@gmail.com" style={{ color: "#60a5fa" }}>ronakgupta3305@gmail.com</a></div>
             <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ronak-gupta-760563215/" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa" }}>linkedin.com/in/ronak-gupta-760563215</a></div>
             <div><strong>GitHub:</strong> <a href="https://github.com/ronakgupta03" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa" }}>github.com/ronakgupta03</a></div>
-            <div><strong>Resume:</strong> <a href="/Ronak_Resume.pdf" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa" }}>View / Download Resume (PDF)</a></div>
+            <div><strong>Resume:</strong> <a href={homeV2.resumeUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa" }}>View / Download Resume (PDF)</a></div>
           </div>
         );
         break;

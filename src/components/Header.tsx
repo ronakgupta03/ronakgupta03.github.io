@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
 import { routes, display, person, about, blog, work, gallery } from "@/resources";
+import { AmbientToggle } from "./AmbientToggle";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.scss";
 
@@ -166,12 +167,9 @@ export const Header = () => {
                   </Row>
                 </>
               )}
-              {display.themeSwitcher && (
-                <>
-                  <Line background="neutral-alpha-medium" vert maxHeight="24" />
-                  <ThemeToggle />
-                </>
-              )}
+              <Line background="neutral-alpha-medium" vert maxHeight="24" />
+              {display.themeSwitcher && <ThemeToggle />}
+              <AmbientToggle />
             </Row>
           </Row>
         </Row>
