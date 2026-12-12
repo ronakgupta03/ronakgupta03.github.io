@@ -287,16 +287,26 @@ export const InteractiveBackground: React.FC<InteractiveBackgroundProps> = ({
           const char = blueprintGlyphs[glyphIdx];
 
           let alpha: number;
+          let darkHighlight = false;
           if (isDark) {
             const nx = width > 0 ? x / width : 0.5;
             const edgeLight = Math.max(Math.abs(nx - 0.5) * 2, Math.max(0, 1 - ny * 2.2));
-            const baseDark = (0.035 + Math.abs(wave) * 0.025) * (0.18 + edgeLight * edgeLight * 0.82);
-            alpha = Math.min(0.42, baseDark + proximityBoost * 0.28 + pulseBoost * 0.3);
+            // Dampen heavily inside the centered content/text column (~1040px wide) and dark areas
+            const halfContent = Math.min(width * 0.46, 520);
+            const distFromCenter = Math.abs(x - width / 2);
+            const outsideContent = distFromCenter > halfContent ? 1 : Math.pow(distFromCenter / Math.max(1, halfContent), 3) * 0.25;
+            const areaFactor = Math.min(1, (0.08 + edgeLight * edgeLight * 0.72) * outsideContent + edgeLight * edgeLight * 0.2);
+
+            const baseDark = (0.028 + Math.abs(wave) * 0.02) * areaFactor;
+            const hoverDark = proximityBoost * 0.14 * areaFactor;
+            const pulseDark = pulseBoost * 0.24 * (0.3 + areaFactor * 0.7);
+            alpha = Math.min(0.28, baseDark + hoverDark + pulseDark);
+            darkHighlight = (proximityBoost > 0.25 && areaFactor > 0.45) || pulseBoost > 0.2;
           } else {
             alpha = Math.min(0.55, 0.06 + Math.abs(wave) * 0.04 + proximityBoost * 0.35 + pulseBoost * 0.3);
           }
 
-          if (proximityBoost > 0.2 || pulseBoost > 0.15) {
+          if (isDark ? darkHighlight : proximityBoost > 0.2 || pulseBoost > 0.15) {
             ctx.fillStyle = isDark
               ? `rgba(56, 189, 248, ${alpha})`
               : `rgba(37, 99, 235, ${alpha})`;
