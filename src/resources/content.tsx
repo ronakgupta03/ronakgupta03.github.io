@@ -343,10 +343,10 @@ const homeV2: {
     ],
     [
       { text: "Most of my time goes into " },
-      { text: "systems programming", hi: true },
-      { text: ", writing storage engines, native C\u2060/\u2060SDL2 graphics, and cryptographic utilities in " },
-      { text: "C, C\u2060+\u2060+, Rust, and Java", hi: true },
-      { text: ", alongside shipping full\u2011stack web infrastructure backed by PostgreSQL." },
+      { text: "systems, networking, and data layers", hi: true },
+      { text: " — building software close to the operating system alongside " },
+      { text: "developer tools, web platforms, and hardware experiments", hi: true },
+      { text: "." },
     ],
     [
       { text: "Outside of coursework, I sharpen problem\u2011solving through " },
