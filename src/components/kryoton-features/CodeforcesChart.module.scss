@@ -267,9 +267,9 @@
    ================================ */
 :global([data-theme="light"]) {
   .chartWrapper {
-    background: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    background: var(--v2-surface, #eceae3);
+    border: 1px solid var(--v2-border, rgba(20, 24, 31, 0.14));
+    box-shadow: 0 8px 24px -10px rgba(20, 24, 31, 0.08);
   }
   .title {
     color: #0f172a;
@@ -285,8 +285,8 @@
     }
   }
   .badge {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #e4e2db;
+    border: 1px solid rgba(20, 24, 31, 0.12);
   }
   .badgeVal {
     color: #0f172a;
@@ -295,9 +295,9 @@
     color: #64748b;
   }
   .tooltip {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    background: #f2f0ea;
+    border: 1px solid rgba(20, 24, 31, 0.16);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   }
   .tooltipName {
     color: #0f172a;

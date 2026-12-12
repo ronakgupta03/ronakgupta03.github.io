@@ -272,13 +272,13 @@
 /* Light Theme Support */
 :global([data-theme="light"]) {
   .cardContainer {
-    background: #ffffff;
-    border-color: rgba(0, 0, 0, 0.1);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    background: var(--v2-surface, #eceae3);
+    border-color: var(--v2-border, rgba(20, 24, 31, 0.14));
+    box-shadow: 0 8px 24px -10px rgba(20, 24, 31, 0.08);
 
     &:hover {
-      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.12), 0 0 20px -2px rgba(37, 99, 235, 0.2);
-      border-color: rgba(37, 99, 235, 0.4);
+      box-shadow: 0 14px 30px -10px rgba(20, 24, 31, 0.12), 0 0 18px -2px rgba(37, 99, 235, 0.18);
+      border-color: rgba(37, 99, 235, 0.35);
     }
   }
 
@@ -291,12 +291,13 @@
   }
 
   .tabContainer {
-    background: #f1f5f9;
-    border-color: #e2e8f0;
+    background: #e2dfd7;
+    border-color: rgba(20, 24, 31, 0.12);
+    box-shadow: none;
   }
 
   .tabBtn {
-    color: #64748b;
+    color: #525a68;
     &:hover:not(.activeTab) {
       color: #0f172a;
     }
@@ -305,11 +306,11 @@
   .activeTab {
     background: #2563eb;
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
   }
 
   .avatarWrap {
-    background: #f8fafc;
+    background: #e4e2db;
     border-color: #2563eb;
   }
 
@@ -328,8 +329,8 @@
   }
 
   .statBox {
-    background: #f8fafc;
-    border-color: #e2e8f0;
+    background: #e4e2db;
+    border-color: rgba(20, 24, 31, 0.12);
   }
 
   .statNumber {
@@ -345,8 +346,8 @@
   }
 
   .platformCircle {
-    background: #f1f5f9;
-    border-color: #e2e8f0;
+    background: #e4e2db;
+    border-color: rgba(20, 24, 31, 0.12);
     color: #475569;
 
     &:hover {

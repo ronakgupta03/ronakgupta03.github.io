@@ -312,8 +312,8 @@
       0 0 30px -5px rgba(59, 130, 246, 0.15);
   }
   .front {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #edf2f7 100%);
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: linear-gradient(135deg, #f0eee7 0%, #eae7df 52%, #e0ddd4 100%);
+    border: 1px solid rgba(20, 24, 31, 0.14);
     color: #0f172a;
 
     &::before {
@@ -349,8 +349,8 @@
     color: #2563eb;
   }
   .back {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #edf2f7 100%);
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: linear-gradient(135deg, #f0eee7 0%, #eae7df 52%, #e0ddd4 100%);
+    border: 1px solid rgba(20, 24, 31, 0.14);
     color: #0f172a;
   }
   .backTitle {
