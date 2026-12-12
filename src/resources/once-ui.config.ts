@@ -36,29 +36,29 @@ const protectedRoutes: ProtectedRoutesConfig = {
 };
 
 // Import and set font for each variant
-import { Geist } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 
 const heading = Geist({
-  variable: "--font-heading",
+  variable: "--font-heading-fallback",
   subsets: ["latin"],
   display: "swap",
 });
 
 const body = Geist({
-  variable: "--font-body",
+  variable: "--font-body-fallback",
   subsets: ["latin"],
   display: "swap",
 });
 
 const label = Geist({
-  variable: "--font-label",
+  variable: "--font-label-fallback",
   subsets: ["latin"],
   display: "swap",
 });
 
-const code = Geist_Mono({
+const code = JetBrains_Mono({
   variable: "--font-code",
+  weight: ["400", "500"],
   subsets: ["latin"],
   display: "swap",
 });

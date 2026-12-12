@@ -1,348 +1,366 @@
-import {
-  Avatar,
-  Button,
-  Column,
-  Heading,
-  Icon,
-  IconButton,
-  Media,
-  Tag,
-  Text,
-  Meta,
-  Schema,
-  Row,
-} from "@once-ui-system/core";
-import { baseURL, about, person, social } from "@/resources";
-import TableOfContents from "@/components/about/TableOfContents";
-import styles from "@/components/about/about.module.scss";
-import React from "react";
-import { CodeforcesChart, BusinessCard3D } from "@/components/kryoton-features";
+import Link from "next/link";
+import { Meta, Schema } from "@once-ui-system/core";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { HiArrowUpRight, HiEnvelope, HiOutlineDocument } from "react-icons/hi2";
+import { SiCodeforces } from "react-icons/si";
+import { about, baseURL, home, person, social } from "@/resources";
+import { aboutV2, homeV2 } from "@/resources/content";
+import { AboutScrollSpyToc } from "@/components/about/AboutScrollSpyToc";
+import { AboutContactCard } from "@/components/about/AboutContactCard";
+import { AboutBackToTop } from "@/components/about/AboutBackToTop";
+import styles from "./about.module.scss";
+
+const ogImage = about.image ?? home.image;
 
 export async function generateMetadata() {
   return Meta.generate({
     title: about.title,
     description: about.description,
     baseURL: baseURL,
-    image: "/images/og/home.jpg",
+    image: ogImage,
     path: about.path,
   });
 }
 
+const tocSections = [
+  { id: "about", label: "About me" },
+  { id: "work", label: "Work & approach" },
+  { id: "education", label: "Education" },
+  { id: "leadership", label: "Leadership" },
+  { id: "skills", label: "Skills & stack" },
+  { id: "contact", label: "Contact" },
+];
+
 export default function About() {
-  const structure = [
-    {
-      title: about.intro.title,
-      display: about.intro.display,
-      items: [],
-    },
-    {
-      title: about.studies.title,
-      display: about.studies.display,
-      items: about.studies.institutions.map((institution) => institution.name),
-    },
-    {
-      title: about.work.title,
-      display: about.work.display,
-      items: about.work.experiences.map((experience) => experience.company),
-    },
-    {
-      title: about.technical.title,
-      display: about.technical.display,
-      items: about.technical.skills.map((skill) => skill.title),
-    },
-    {
-      title: "Live Metrics & Card",
-      display: true,
-      items: ["Codeforces History", "Interactive 3D Card"],
-    },
+  const githubLink =
+    social.find((item) => item.icon === "github")?.link ?? "https://github.com/ronakgupta03";
+  const linkedinLink =
+    social.find((item) => item.icon === "linkedin")?.link ??
+    "https://www.linkedin.com/in/ronak-gupta-760563215/";
+  const emailLink =
+    social.find((item) => item.icon === "email")?.link ?? `mailto:${person.email}`;
+
+  const contactLinks = [
+    { label: "GitHub", href: githubLink, external: true },
+    { label: "LinkedIn", href: linkedinLink, external: true },
+    { label: "Codeforces", href: aboutV2.codeforcesUrl, external: true },
+    { label: "Resume (PDF)", href: homeV2.resumeUrl, external: true },
   ];
+
   return (
-    <Column maxWidth="m">
+    <div className={styles.apPage}>
       <Schema
         as="webPage"
         baseURL={baseURL}
         title={about.title}
         description={about.description}
         path={about.path}
-        image={"/images/og/home.jpg"}
+        image={ogImage}
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      {about.tableOfContent.display && (
-        <Column
-          left="0"
-          style={{ top: "50%", transform: "translateY(-50%)" }}
-          position="fixed"
-          paddingLeft="24"
-          gap="32"
-          s={{ hide: true }}
+
+      {/* Left Sticky Sidebar */}
+      <aside className={styles.apSide} aria-label="Profile and navigation">
+        <img
+          src={person.avatar}
+          alt={`${person.name} portrait`}
+          className={styles.portrait}
+          width={280}
+          height={336}
+        />
+
+        <div className={styles.apOpen}>
+          <div className={styles.apOpenRow}>
+            <span className={styles.apOpenDot} aria-hidden="true" />
+            <span>{homeV2.availability.status}</span>
+          </div>
+          <p className={styles.apOpenSub}>{homeV2.availability.subline}</p>
+        </div>
+
+        <div className={styles.tocWrap}>
+          <AboutScrollSpyToc sections={tocSections} />
+        </div>
+
+        <div className={styles.socialRow} aria-label="Social links">
+          <a
+            href={githubLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.socialIcon}
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <FaGithub aria-hidden="true" />
+          </a>
+          <a
+            href={linkedinLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.socialIcon}
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <FaLinkedin aria-hidden="true" />
+          </a>
+          <a
+            href={emailLink}
+            className={styles.socialIcon}
+            aria-label="Email"
+            title="Email"
+          >
+            <HiEnvelope aria-hidden="true" />
+          </a>
+          <a
+            href={aboutV2.codeforcesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.socialIcon}
+            aria-label="Codeforces"
+            title="Codeforces"
+          >
+            <SiCodeforces aria-hidden="true" />
+          </a>
+        </div>
+
+        <a
+          href={homeV2.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.resumeBtn}
         >
-          <TableOfContents structure={structure} about={about} />
-        </Column>
-      )}
-      <Row fillWidth s={{ direction: "column"}} horizontal="center">
-        {about.avatar.display && (
-          <Column
-            className={styles.avatar}
-            top="64"
-            fitHeight
-            position="sticky"
-            s={{ position: "relative", style: { top: "auto" } }}
-            xs={{ style: { top: "auto" } }}
-            minWidth="160"
-            paddingX="l"
-            paddingBottom="xl"
-            gap="m"
-            flex={3}
-            horizontal="center"
-          >
-            <Avatar src={person.avatar} size="xl" />
+          <HiOutlineDocument aria-hidden="true" size={15} />
+          <span>Resume (PDF)</span>
+          <HiArrowUpRight aria-hidden="true" size={13} />
+        </a>
+      </aside>
 
-          </Column>
-        )}
-        <Column className={styles.blockAlign} flex={7} maxWidth={36}>
-          <Column
-            id={about.intro.title}
-            fillWidth
-            minHeight="160"
-            vertical="center"
-            marginBottom="32"
-          >
-            {about.calendar.display && (
-              <Row
-                fitWidth
-                border="brand-alpha-medium"
-                background="brand-alpha-weak"
-                radius="full"
-                padding="4"
-                gap="8"
-                marginBottom="m"
-                vertical="center"
-                className={styles.blockAlign}
-                style={{
-                  backdropFilter: "blur(var(--static-space-1))",
-                }}
-              >
-                <Icon paddingLeft="12" name="calendar" onBackground="brand-weak" />
-                <Row paddingX="8">Schedule a call</Row>
-                <IconButton
-                  href={about.calendar.link}
-                  data-border="rounded"
-                  variant="secondary"
-                  icon="chevronRight"
-                />
-              </Row>
-            )}
-            <Heading className={styles.textAlign} variant="display-strong-xl">
-              {person.name}
-            </Heading>
-            <Text
-              className={styles.textAlign}
-              variant="display-default-xs"
-              onBackground="neutral-weak"
-            >
-              {person.role}
-            </Text>
-            {social.length > 0 && (
-              <Row
-                className={styles.blockAlign}
-                paddingTop="20"
-                paddingBottom="8"
-                gap="8"
-                wrap
-                horizontal="center"
-                fitWidth
-                data-border="rounded"
-              >
-                {social
-                      .filter((item) => item.essential)
-                      .map(
-                  (item) =>
-                    item.link && (
-                      <React.Fragment key={item.name}>
-                        <Row s={{ hide: true }}>
-                          <Button
-                            key={item.name}
-                            href={item.link}
-                            prefixIcon={item.icon}
-                            label={item.name}
-                            size="s"
-                            weight="default"
-                            variant="secondary"
-                          />
-                        </Row>
-                        <Row hide s={{ hide: false }}>
-                          <IconButton
-                            size="l"
-                            key={`${item.name}-icon`}
-                            href={item.link}
-                            icon={item.icon}
-                            variant="secondary"
-                          />
-                        </Row>
-                      </React.Fragment>
-                    ),
+      {/* Right Main Column */}
+      <div className={styles.apMain}>
+        {/* 1. About me */}
+        <section id="about" className={styles.section} aria-labelledby="about-heading">
+          <p className={styles.eyebrow}>{person.name} · {person.role}</p>
+          <h1 id="about-heading" className={styles.pageTitle}>
+            About me
+          </h1>
+
+          <div className={styles.proseStack}>
+            {aboutV2.introParagraphs.map((paragraph, pIdx) => (
+              <p key={pIdx} className={styles.prose}>
+                {paragraph.map((seg, sIdx) =>
+                  seg.hi ? (
+                    <span key={sIdx} className={styles.hi}>
+                      {seg.text}
+                    </span>
+                  ) : (
+                    <span key={sIdx}>{seg.text}</span>
+                  ),
                 )}
-              </Row>
+              </p>
+            ))}
+          </div>
+        </section>
+
+        {/* 2. What I build, and how I work */}
+        <section id="work" className={styles.section} aria-labelledby="work-heading">
+          <h2 id="work-heading" className={styles.sectionTitle}>
+            What I build, and how I work
+          </h2>
+
+          <div className={styles.proseStack}>
+            {aboutV2.workPhilosophy.map((paragraph, pIdx) => (
+              <p key={pIdx} className={styles.prose}>
+                {paragraph.map((seg, sIdx) =>
+                  seg.hi ? (
+                    <span key={sIdx} className={styles.hi}>
+                      {seg.text}
+                    </span>
+                  ) : (
+                    <span key={sIdx}>{seg.text}</span>
+                  ),
+                )}
+              </p>
+            ))}
+          </div>
+
+          <div className={styles.apCards}>
+            {aboutV2.selectedWork.map((item) =>
+              item.external ? (
+                <a
+                  key={item.title}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.apCard}
+                >
+                  <div className={styles.apCardBody}>
+                    <span className={styles.apCardChip}>{item.chip}</span>
+                    <h3 className={styles.apCardTitle}>{item.title}</h3>
+                    <p className={styles.apCardSummary}>{item.summary}</p>
+                  </div>
+                  <span className={styles.apCardCta}>
+                    {item.cta}
+                    <HiArrowUpRight aria-hidden="true" size={13} />
+                  </span>
+                </a>
+              ) : (
+                <Link key={item.title} href={item.href} className={styles.apCard}>
+                  <div className={styles.apCardBody}>
+                    <span className={styles.apCardChip}>{item.chip}</span>
+                    <h3 className={styles.apCardTitle}>{item.title}</h3>
+                    <p className={styles.apCardSummary}>{item.summary}</p>
+                  </div>
+                  <span className={styles.apCardCta}>{item.cta} &rarr;</span>
+                </Link>
+              ),
             )}
-          </Column>
+          </div>
 
-          {about.intro.display && (
-            <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
-              {about.intro.description}
-            </Column>
-          )}
+          <div className={styles.sectionLinks}>
+            <Link href="/work" className={styles.inlineLink}>
+              All projects &rarr;
+            </Link>
+            <Link href="/#stats" className={styles.inlineLink}>
+              Live competitive programming &amp; GitHub stats &rarr;
+            </Link>
+          </div>
+        </section>
 
-          {about.studies.display && (
-            <>
-              <Heading as="h2" id={about.studies.title} variant="display-strong-s" marginBottom="m">
-                {about.studies.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.studies.institutions.map((institution, index) => (
-                  <Column key={`${institution.name}-${index}`} fillWidth gap="4">
-                    <Text id={institution.name} variant="heading-strong-l">
-                      {institution.name}
-                    </Text>
-                    <Text variant="heading-default-xs" onBackground="neutral-weak">
-                      {institution.description}
-                    </Text>
-                  </Column>
-                ))}
-              </Column>
-            </>
-          )}
+        {/* 3. Education & Certifications */}
+        <section id="education" className={styles.section} aria-labelledby="education-heading">
+          <h2 id="education-heading" className={styles.sectionTitle}>
+            Education &amp; Certifications
+          </h2>
 
-          {about.work.display && (
-            <>
-              <Heading as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
-                {about.work.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.work.experiences.map((experience, index) => (
-                  <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
-                    <Row fillWidth horizontal="between" vertical="end" marginBottom="4">
-                      <Text id={experience.company} variant="heading-strong-l">
-                        {experience.company}
-                      </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {experience.timeframe}
-                      </Text>
-                    </Row>
-                    <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                      {experience.role}
-                    </Text>
-                    <Column as="ul" gap="16">
-                      {experience.achievements.map(
-                        (achievement: React.ReactNode, index: number) => (
-                          <Text
-                            as="li"
-                            variant="body-default-m"
-                            key={`${experience.company}-${index}`}
-                          >
-                            {achievement}
-                          </Text>
-                        ),
-                      )}
-                    </Column>
-                    {experience.images && experience.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
-                        {experience.images.map((image, index) => (
-                          <Row
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              sizes={image.width.toString()}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Row>
-                        ))}
-                      </Row>
-                    )}
-                  </Column>
-                ))}
-              </Column>
-            </>
-          )}
+          <div className={styles.eduList}>
+            {aboutV2.education.map((entry, idx) => (
+              <article key={`${entry.institution}-${idx}`} className={styles.eduItem}>
+                <div className={styles.eduTop}>
+                  <h3 className={styles.eduInst}>{entry.institution}</h3>
+                  <span className={styles.eduTime}>{entry.timeframe}</span>
+                </div>
+                <div className={styles.eduProgramRow}>
+                  <p className={styles.eduProgram}>{entry.program}</p>
+                  {entry.note && <span className={styles.eduBadge}>{entry.note}</span>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-          {about.technical.display && (
-            <>
-              <Heading
-                as="h2"
-                id={about.technical.title}
-                variant="display-strong-s"
-                marginBottom="40"
-              >
-                {about.technical.title}
-              </Heading>
-              <Column fillWidth gap="l">
-                {about.technical.skills.map((skill, index) => (
-                  <Column key={`${skill}-${index}`} fillWidth gap="4">
-                    <Text id={skill.title} variant="heading-strong-l">
-                      {skill.title}
-                    </Text>
-                    <Text variant="body-default-m" onBackground="neutral-weak">
-                      {skill.description}
-                    </Text>
-                    {skill.tags && skill.tags.length > 0 && (
-                      <Row wrap gap="8" paddingTop="8">
-                        {skill.tags.map((tag, tagIndex) => (
-                          <Tag key={`${skill.title}-${tagIndex}`} size="l" prefixIcon={tag.icon}>
-                            {tag.name}
-                          </Tag>
-                        ))}
-                      </Row>
-                    )}
-                    {skill.images && skill.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" gap="12" wrap>
-                        {skill.images.map((image, index) => (
-                          <Row
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              sizes={image.width.toString()}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Row>
-                        ))}
-                      </Row>
-                    )}
-                  </Column>
-                ))}
-              </Column>
-            </>
-          )}
-          {/* Live Codeforces Rating Graph & 3D Contact Card */}
-          <Column fillWidth paddingTop="40" gap="l">
-            <Heading as="h2" id="Codeforces History" variant="display-strong-s" marginBottom="16">
-              Live Competitive Programming History
-            </Heading>
-            <CodeforcesChart />
+        {/* 4. Activities & Leadership */}
+        <section id="leadership" className={styles.section} aria-labelledby="leadership-heading">
+          <h2 id="leadership-heading" className={styles.sectionTitle}>
+            Activities &amp; Leadership
+          </h2>
 
-            <Heading as="h2" id="Interactive 3D Card" variant="display-strong-s" marginTop="24" marginBottom="16">
-              Interactive Contact Card
-            </Heading>
-            <BusinessCard3D />
-          </Column>
-        </Column>
-      </Row>
-    </Column>
+          <div className={styles.leadList}>
+            {aboutV2.leadership.map((entry) => (
+              <article key={entry.organization} className={styles.leadItem}>
+                <div className={styles.leadTop}>
+                  <h3 className={styles.leadOrg}>{entry.organization}</h3>
+                  <span
+                    className={`${styles.leadTime} ${
+                      entry.timeframe === "Present" ? styles.leadTimePresent : ""
+                    }`}
+                  >
+                    {entry.timeframe}
+                  </span>
+                </div>
+                <p className={styles.leadRole}>{entry.role}</p>
+                {entry.highlights.length > 0 && (
+                  <ul className={styles.leadBullets}>
+                    {entry.highlights.map((bullet) => (
+                      <li key={bullet} className={styles.leadBullet}>
+                        <span className={styles.bulletMarker} aria-hidden="true">
+                          &#9656;
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. Technical Skills & Stack */}
+        <section id="skills" className={styles.section} aria-labelledby="skills-heading">
+          <h2 id="skills-heading" className={styles.sectionTitle}>
+            Technical Skills &amp; Stack
+          </h2>
+
+          <div className={styles.skillsStack}>
+            {aboutV2.skillGroups.map((group) => (
+              <div key={group.label} className={styles.skillGroup}>
+                <h3 className={styles.skillLabel}>{group.label}</h3>
+                <div className={styles.skillChips}>
+                  {group.items.map((item) => (
+                    <span key={item} className={styles.skillChip}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <div className={styles.cpCallout}>
+              <p className={styles.cpText}>
+                Live Codeforces ratings, contest history, and submission heatmaps are tracked on the home page.
+              </p>
+              <div className={styles.cpLinks}>
+                <Link href="/#stats" className={styles.inlineLink}>
+                  Live stats &rarr;
+                </Link>
+                <a
+                  href={aboutV2.codeforcesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.inlineLink}
+                >
+                  Codeforces
+                  <HiArrowUpRight aria-hidden="true" size={13} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. What I'm looking for */}
+        <section id="contact" className={styles.section} aria-labelledby="contact-heading">
+          <h2 id="contact-heading" className={styles.sectionTitle}>
+            What I&apos;m looking for
+          </h2>
+
+          <div className={styles.proseStack}>
+            {aboutV2.lookingFor.map((paragraph, pIdx) => (
+              <p key={pIdx} className={styles.prose}>
+                {paragraph.map((seg, sIdx) =>
+                  seg.hi ? (
+                    <span key={sIdx} className={styles.hi}>
+                      {seg.text}
+                    </span>
+                  ) : (
+                    <span key={sIdx}>{seg.text}</span>
+                  ),
+                )}
+              </p>
+            ))}
+          </div>
+
+          <div className={styles.contactCardWrap}>
+            <AboutContactCard email={person.email} links={contactLinks} />
+          </div>
+
+          <p className={styles.lastUpdated}>Last updated {aboutV2.lastUpdated}</p>
+        </section>
+      </div>
+
+      <AboutBackToTop />
+    </div>
   );
 }

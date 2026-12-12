@@ -51,6 +51,11 @@ export default async function RootLayout({
           href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23090d16'/><rect x='2' y='2' width='96' height='96' rx='20' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-opacity='0.7'/><text x='50' y='67' font-size='48' text-anchor='middle' fill='%2338bdf8' font-family='monospace' font-weight='900'>RG</text></svg>"
         />
         <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap"
+        />
         <script
           id="theme-init"
           dangerouslySetInnerHTML={{

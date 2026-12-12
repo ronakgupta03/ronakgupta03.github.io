@@ -1,0 +1,322 @@
+/* Portfolio v2 — About Page Interactive Widgets */
+
+/* ── 1. AboutScrollSpyToc ── */
+
+.tocNav {
+  width: 100%;
+  min-width: 0;
+}
+
+.tocEyebrow {
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-ink-muted);
+  margin: 0 0 0.75rem;
+}
+
+.tocList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.tocItem {
+  margin: 0;
+  padding: 0;
+}
+
+.tocLink {
+  display: block;
+  padding: 0.35rem 0 0.35rem 0.85rem;
+  border-left: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--v2-ink-muted);
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+
+  &:hover {
+    color: var(--v2-ink-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v2-ink-strong);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.tocLinkActive {
+  border-left-color: var(--v2-ink-strong);
+  color: var(--v2-ink-strong);
+  font-weight: 500;
+}
+
+/* Mobile horizontal scrollable pill bar (<= 959px) */
+@media (max-width: 959px) {
+  .tocEyebrow {
+    display: none;
+  }
+
+  .tocList {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--v2-border);
+    background: var(--v2-surface);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .tocItem {
+    flex: 0 0 auto;
+  }
+
+  .tocLink {
+    border-left: none;
+    border-radius: 999px;
+    padding: 0.35rem 0.8rem;
+    font-size: 13px;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--v2-surface-hover);
+      color: var(--v2-ink-strong);
+    }
+  }
+
+  .tocLinkActive {
+    border-left-color: transparent;
+    background: var(--v2-surface-hover);
+    color: var(--v2-ink-strong);
+    font-weight: 500;
+  }
+}
+
+/* Hide TOC on short desktop screens matching Aditya's /about/ */
+@media (max-height: 820px) and (min-width: 960px) {
+  .tocNav {
+    display: none;
+  }
+}
+
+/* ── 2. AboutContactCard ── */
+
+.contactCard {
+  padding: 20px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--v2-border);
+  background: var(--v2-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contactHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contactEyebrow {
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-ink-muted);
+  margin: 0;
+}
+
+.emailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.emailLink {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--v2-ink-strong);
+  text-decoration: none;
+  word-break: break-word;
+  transition: opacity 160ms ease;
+
+  &:hover {
+    opacity: 0.82;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v2-ink-strong);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 68px;
+  padding: 0.34rem 0.72rem;
+  border-radius: 8px;
+  border: 1px solid var(--v2-border);
+  background: transparent;
+  color: var(--v2-ink-body);
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+
+  &:hover {
+    background: var(--v2-surface-hover);
+    color: var(--v2-ink-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v2-ink-strong);
+    outline-offset: 2px;
+  }
+}
+
+.copyButtonCopied {
+  color: var(--v2-ink-strong);
+  background: var(--v2-surface-hover);
+}
+
+.contactDivider {
+  height: 1px;
+  width: 100%;
+  background: var(--v2-border);
+  border: 0;
+  margin: 0;
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+}
+
+.contactLink {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--v2-ink-body);
+  text-decoration: none;
+  transition: color 160ms ease;
+
+  &:hover {
+    color: var(--v2-ink-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v2-ink-strong);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.contactDot {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--v2-ink-muted);
+  opacity: 0.42;
+  user-select: none;
+}
+
+/* ── 3. AboutBackToTop ── */
+
+.backToTop {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--v2-border);
+  background: var(--v2-surface);
+  color: var(--v2-ink-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+
+  &:hover {
+    background: var(--v2-surface-hover);
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--v2-ink-strong);
+    outline-offset: 2px;
+  }
+}
+
+.backToTopVisible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ── Reduced Motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .tocLink,
+  .emailLink,
+  .copyButton,
+  .contactLink,
+  .backToTop {
+    transition: none;
+  }
+
+  .backToTop {
+    transform: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

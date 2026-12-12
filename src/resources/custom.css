@@ -1,3 +1,52 @@
+/* Portfolio v2 — Typography & Theme Tokens */
+
+:root {
+  --font-heading: "Satoshi", "General Sans", var(--font-heading-fallback), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Satoshi", "General Sans", var(--font-body-fallback), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Satoshi", "General Sans", var(--font-label-fallback), -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Default v2 ink & surface tokens (dark fallback before data-theme resolves) */
+  --v2-ink-strong: #dcdfe5;
+  --v2-ink-body: #bfc4cc;
+  --v2-ink-muted: #8b93a1;
+  --v2-border: rgba(255, 255, 255, 0.1);
+  --v2-surface: rgba(255, 255, 255, 0.025);
+  --v2-surface-hover: rgba(255, 255, 255, 0.045);
+}
+
+/* Fallback below next/font class specificity so JetBrains_Mono (--font-code) always wins */
+html {
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  scroll-behavior: smooth;
+}
+
+[data-theme="dark"] {
+  --v2-ink-strong: #dcdfe5;
+  --v2-ink-body: #bfc4cc;
+  --v2-ink-muted: #8b93a1;
+  --v2-border: rgba(255, 255, 255, 0.1);
+  --v2-surface: rgba(255, 255, 255, 0.025);
+  --v2-surface-hover: rgba(255, 255, 255, 0.045);
+}
+
+[data-theme="light"] {
+  --v2-ink-strong: #242930;
+  --v2-ink-body: #3b414b;
+  --v2-ink-muted: #666e7d;
+  --v2-border: rgba(0, 0, 0, 0.11);
+  --v2-surface: rgba(0, 0, 0, 0.02);
+  --v2-surface-hover: rgba(0, 0, 0, 0.04);
+}
+
+html,
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
 /* Custom Aesthetics & Engineering Terminal Styling */
 
 ::selection {
@@ -8,10 +57,6 @@
 ::-moz-selection {
   background: #3b82f6;
   color: #ffffff;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 /* Custom sleek scrollbar */

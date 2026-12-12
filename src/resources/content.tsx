@@ -90,7 +90,7 @@ const about: About = {
     experiences: [
       {
         company: "ADVAIT VSET",
-        timeframe: "Present",
+        timeframe: "Past",
         role: "Technical Lead",
         achievements: [],
         images: [],
@@ -290,4 +290,229 @@ const gallery: Gallery = {
   images: [], 
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+type BioSegment = {
+  text: string;
+  hi?: boolean;
+};
+
+const homeV2: {
+  resumeUrl: string;
+  availability: {
+    status: string;
+    subline: string;
+  };
+} = {
+  resumeUrl: "https://drive.google.com/file/d/1DRVAy4K30my7DVrOJF2Xeth5tTcFLXL1/view?usp=sharing",
+  availability: {
+    status: "Open to SWE & Systems internships",
+    subline: "New Delhi, India · 2026\u2060–\u20602027",
+  },
+};
+
+type AboutSelectedWork = {
+  chip: string;
+  title: string;
+  summary: string;
+  href: string;
+  cta: string;
+  external?: boolean;
+};
+
+type AboutEducationEntry = {
+  institution: string;
+  program: string;
+  timeframe: string;
+  note?: string;
+};
+
+type AboutLeadershipEntry = {
+  organization: string;
+  role: string;
+  timeframe: string;
+  highlights: string[];
+};
+
+type AboutSkillGroup = {
+  label: string;
+  items: string[];
+};
+
+type AboutV2 = {
+  codeforcesUrl: string;
+  introParagraphs: BioSegment[][];
+  workPhilosophy: BioSegment[][];
+  selectedWork: AboutSelectedWork[];
+  education: AboutEducationEntry[];
+  leadership: AboutLeadershipEntry[];
+  skillGroups: AboutSkillGroup[];
+  lookingFor: BioSegment[][];
+  lastUpdated: string;
+};
+
+const aboutV2: AboutV2 = {
+  codeforcesUrl: "https://codeforces.com/profile/the.ronak.gupta",
+  introParagraphs: [
+    [
+      { text: "I'm a 3rd\u2011year " },
+      { text: "B.\u2060Tech Computer Science Engineering", hi: true },
+      { text: " student at " },
+      { text: "VIPS\u2011TC, New Delhi", hi: true },
+      { text: ", focused on " },
+      { text: "systems, databases, AI\u2060/\u2060ML, and algorithms", hi: true },
+      { text: " from first principles." },
+    ],
+    [
+      { text: "I learn best by peeling back abstractions and implementing the layer underneath. Whether that means writing a relational storage engine with B+\u00a0Trees and write\u2011ahead logging, working in " },
+      { text: "C, C\u2060+\u2060+, Python, and Java", hi: true },
+      { text: ", or configuring PostgreSQL and TLS\u2011backed mail pipelines by hand, I want to know how the machinery behaves under real constraints." },
+    ],
+    [
+      { text: "Alongside coursework, I practice algorithmic problem solving on " },
+      { text: "Codeforces", hi: true },
+      { text: " and build local\u2011first " },
+      { text: "AI\u2060/\u2060ML developer tools", hi: true },
+      { text: " that pair deterministic static analysis with structured LLM outputs." },
+    ],
+  ],
+  workPhilosophy: [
+    [
+      { text: "When starting a project, I begin with the " },
+      { text: "specification and invariants", hi: true },
+      { text: " — page layouts, crash\u2011recovery guarantees, schema boundaries, or failure modes — before reaching for frameworks. Clear constraints make systems simpler to reason about and easier to debug." },
+    ],
+    [
+      { text: "I care about " },
+      { text: "measuring, testing, and shipping clean tools", hi: true },
+      { text: ": benchmarking hash joins against nested loops, validating structured model responses with strict schemas, and leaving behind readable codebases that another engineer can run without guesswork." },
+    ],
+  ],
+  selectedWork: [
+    {
+      chip: "AI Tooling · In progress",
+      title: "litmus",
+      summary:
+        "Evidence\u2011grounded local AI technical interviewer combining tree\u2011sitter code forensics, structured Pydantic evaluation schemas, and local LLM inference.",
+      href: "https://github.com/ronakgupta03/litmus",
+      cta: "View on GitHub",
+      external: true,
+    },
+    {
+      chip: "Ops Agent · In progress",
+      title: "Linux-Incident-Triage-Agent",
+      summary:
+        "Incident triage and ops agent for parsing Linux error logs, diagnosing root causes, and inspecting structured LLM response envelopes.",
+      href: "https://github.com/ronakgupta03/Linux-Incident-Triage-Agent",
+      cta: "View on GitHub",
+      external: true,
+    },
+    {
+      chip: "Systems · Java",
+      title: "MiniRelDB",
+      summary:
+        "Custom relational database engine built from scratch with page\u2011based storage, B+\u00a0Tree indexing, Volcano execution, hash joins, and WAL crash recovery.",
+      href: "/work/minireldb",
+      cta: "Read case study",
+    },
+    {
+      chip: "Full\u2011Stack · PostgreSQL",
+      title: "TuxPages",
+      summary:
+        "Technical research journal co\u2011developed with custom session authentication, RBAC publishing, PostgreSQL persistence, and TLS\u2011secured SMTP delivery.",
+      href: "/work/tuxpages",
+      cta: "Read case study",
+    },
+  ],
+  education: [
+    {
+      institution: "Vivekananda Institute of Professional Studies (VIPS\u2011TC)",
+      program: "B.\u2060Tech in Computer Science and Engineering",
+      timeframe: "2024\u20132028",
+      note: "CGPA: 8.804",
+    },
+    {
+      institution: "NPTEL · IISc Bangalore",
+      program: "Mathematical Foundations for ML",
+      timeframe: "Monsoon 2025",
+      note: "Elite Certificate",
+    },
+    {
+      institution: "NPTEL · IIT Gandhinagar",
+      program: "Getting Started with Competitive Programming",
+      timeframe: "Spring 2025",
+    },
+    {
+      institution: "IIT Roorkee",
+      program: "Summer Training in Cyber Security and AI\u2060/\u2060ML",
+      timeframe: "June\u2013July 2025",
+    },
+    {
+      institution: "IOQM",
+      program: "Indian Olympiad Qualifier in Mathematics",
+      timeframe: "2023",
+    },
+  ],
+  leadership: [
+    {
+      organization: "Srijan",
+      role: "Corporate Affairs & Public Relations",
+      timeframe: "Present",
+      highlights: [
+        "Managing external partnerships, speaker outreach, and corporate communications for campus events.",
+      ],
+    },
+    {
+      organization: "ADVAIT VSET",
+      role: "Technical Lead",
+      timeframe: "Past",
+      highlights: [
+        "Led technical direction, workshops, and peer engineering initiatives for the student tech community at VIPS\u2011TC.",
+        "Mentored juniors on systems fundamentals, Git workflows, and shipping end\u2011to\u2011end projects.",
+      ],
+    },
+    {
+      organization: "Freedom Employability Academy",
+      role: "Assistant to Facilitator and Mentor",
+      timeframe: "Past",
+      highlights: [
+        "Supported a cohort of 20 students during training sessions by facilitating discussions and learning activities.",
+      ],
+    },
+  ],
+  skillGroups: [
+    {
+      label: "Programming",
+      items: ["C", "C\u2060+\u2060+", "Python", "Java", "PHP", "JavaScript", "Assembly", "Bash"],
+    },
+    {
+      label: "Data & Databases",
+      items: ["PostgreSQL", "MySQL"],
+    },
+    {
+      label: "AI\u2060/\u2060ML & Data",
+      items: ["NumPy", "pandas", "matplotlib", "scikit\u2011learn", "OpenCV", "YOLO"],
+    },
+    {
+      label: "Tools & Environments",
+      items: ["Git", "Arch Linux", "Vim", "VS Code", "Jupyter Notebook", "LaTeX", "Arduino"],
+    },
+    {
+      label: "Currently Learning",
+      items: ["Deep Learning", "Algorithms", "Competitive Programming", "LLM Agents", "Systems"],
+    },
+  ],
+  lookingFor: [
+    [
+      { text: "I'm actively looking for " },
+      { text: "Software Engineering, Systems, and AI tooling internships", hi: true },
+      { text: " for 2026\u20132027 where I can contribute to backend infrastructure, developer tools, or applied ML systems." },
+    ],
+    [
+      { text: "I'm also always glad to connect on " },
+      { text: "open\u2011source projects, technical writing, or engineering collaborations", hi: true },
+      { text: ". If you're building something interesting under the hood, feel free to send a note." },
+    ],
+  ],
+  lastUpdated: "December 2026",
+};
+
+export { person, social, newsletter, home, homeV2, about, aboutV2, blog, work, gallery };
