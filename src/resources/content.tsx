@@ -398,7 +398,7 @@ const aboutV2: AboutV2 = {
     },
     {
       chip: "Ops Agent · In progress",
-      title: "Linux-Incident-Triage-Agent",
+      title: "Linux Incident Triage Agent",
       summary:
         "Incident triage and ops agent for parsing Linux error logs, diagnosing root causes, and inspecting structured LLM response envelopes.",
       href: "https://github.com/ronakgupta03/Linux-Incident-Triage-Agent",
